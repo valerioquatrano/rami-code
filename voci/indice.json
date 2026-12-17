@@ -1,5 +1,11 @@
 {
  "Che profumino di caramelle!": "e-cuoco.mp3",
  "Ho perso il mio palloncino!": "e-pagliaccio.mp3",
- "Uh, che fame di caramelle!": "e-astronauta.mp3"
+ "Uh, che fame di caramelle!": "e-astronauta.mp3",
+ "Ogni leva vale un numero: otto, quattro, due, uno.": "e-intro1.mp3",
+ "Se la leva è su, il numero conta.": "e-intro2.mp3",
+ "Se la leva è giù, non conta.": "e-intro3.mp3",
+ "Quattro più uno fa cinque.": "e-intro4.mp3",
+ "Ogni somma è una casa.": "e-intro5.mp3",
+ "Adesso tocca a te!": "e-intro6.mp3"
 }

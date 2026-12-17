@@ -228,11 +228,11 @@ function buildBurst(text,kind){
 
 var svg=document.getElementById('s');
 svg.innerHTML=
-  '<g id="scena" transform="rotate(-3 960 540) translate(-60 -35) scale(1.07)">'+
+  '<g id="scena" transform="rotate(-3 960 540) translate(58 32) scale(.94)">'+
   '<g id="sfondoG"></g>'+macchinaFissa()+'<g id="flap"></g>'+condotti()+case_()+'<g id="trailG"></g><g id="tracciaG"></g>'+
   [0,1,2,3].map(leve).join('')+'<g id="bersaglio" style="pointer-events:none"></g><g id="manina" style="pointer-events:none"></g>'+
   G(imbuto(),900,112,1.3)+bolla()+'<g id="lista"></g><g id="quadretti"></g>'+viaBtn()+stopBtn()+homeBtn()+'<g id="muto" style="cursor:pointer"></g>'+pallinaSVG('palla',"#17B7B0")+pallinaSVG('attesa',"#17B7B0")+
-  '</g><g id="distr" transform="rotate(-3 960 540) translate(-60 -35) scale(1.07)" style="pointer-events:none"></g><g id="burst"></g><g id="fxTop" transform="rotate(-3 960 540) translate(-60 -35) scale(1.07)" style="pointer-events:none"></g>';
+  '</g><g id="distr" transform="rotate(-3 960 540) translate(58 32) scale(.94)" style="pointer-events:none"></g><g id="intro" style="display:none"></g><g id="burst"></g><g id="fxTop" transform="rotate(-3 960 540) translate(58 32) scale(.94)" style="pointer-events:none"></g>';
 document.getElementById('attesa').setAttribute('transform','translate(960,214)');
 
 // ---------- logica di base ----------
@@ -392,6 +392,7 @@ async function schiaccia(d){ // la pallina sbatte e si schiaccia: si capisce che
 svg.addEventListener('pointerdown',function(e){
   var t=e.target.closest&&e.target.closest.bind(e.target);if(!t)return;
   var lv=t('.leva');if(lv){var k=+lv.getAttribute('data-k');if(stato.mode==='libero'||stato.mode==='guess-casa'||stato.mode==='trace-b'){if(!stato.lock[k]&&!cfg().hid[k]){setLeva(k,1-stato.leve[k]);scintilleLeva(k,stato.leve[k]);spegniLampi();stato.tImpr=0;}}e.preventDefault();return}
+  if(intro.attiva){if(t('#ivplay')&&intro.avvia){var r=intro.avvia;intro.avvia=null;r();return}if(t('#ivskip')||t('#ivvia')){chiudiIntro()}return}
   if(t('#stop')){stop();return}
   if(t('#muto')){commutaSuono();return}
   if(t('#home')){location.href='/giochi-junior/';return}
@@ -427,7 +428,9 @@ function setupLivello(){
 }
 function applicaStart(){var c=cfg();stato.leve=(c.start||[0,0,0,0]).slice();stato.lock=[0,0,0,0];disegnaLeve()}
 function salva(){try{localStorage.setItem('rami-liv',String(stato.liv))}catch(e){}}
+var intro={tk:0,attiva:false};
 function caricaLivello(n){
+  if(intro.attiva){intro.tk++;intro.attiva=false;var gi=$('intro');gi.style.display='none';gi.innerHTML=''}
   stato.tok++;stato.liv=n;setupLivello();applicaStart();prepara(false);
 }
 async function prepara(soloRiprendi){
@@ -623,9 +626,9 @@ setInterval(function(){
 // avvio: livello salvato (si riparte da lì); ?livello=N serve solo per provare
 (function(){
   var n=0;try{n=parseInt(localStorage.getItem('rami-liv')||'0',10)||0}catch(e){}
-  var m=location.search.match(/livello=(\d+)/);if(m)n=Math.max(0,Math.min(9,parseInt(m[1],10)-1));
+  var m=location.search.match(/livello=(\d+)/);if(m)n=Math.max(0,Math.min(9,parseInt(m[1],10)-1));var vistaIntro=false;try{vistaIntro=!!localStorage.getItem('rami-intro')}catch(e){}
   stato.liv=Math.max(0,Math.min(9,n));
-  caricaLivello(stato.liv);
+  if(n===0&&!m&&!vistaIntro){setTimeout(introduzione,60)}else caricaLivello(stato.liv);
   if(n>=10&&!m)ripristinaFinale();
 })();
 
@@ -648,6 +651,74 @@ document.addEventListener('pointerdown',function(){avviaMusica()},{once:false});
 document.addEventListener('keydown',function(){avviaMusica()});
 window.addEventListener('load',function(){avviaMusica();disegnaMuto()});
 document.addEventListener('visibilitychange',function(){if(musica){if(document.hidden)musica.pause();else if(suonoOn)musica.play().catch(function(){})}});
+
+// ---------- introduzione: cosa sono i numeri binari e come funziona il gioco (Valerio 17/12/2026: «devi prima spiegare…») ----------
+var INTRO=[
+ {frase:"Ogni leva vale un numero: otto, quattro, due, uno.",voce:"voci/e-intro1.mp3"},
+ {frase:"Se la leva è su, il numero conta.",voce:"voci/e-intro2.mp3"},
+ {frase:"Se la leva è giù, non conta.",voce:"voci/e-intro3.mp3"},
+ {frase:"Quattro più uno fa cinque.",voce:"voci/e-intro4.mp3"},
+ {frase:"Ogni somma è una casa.",voce:"voci/e-intro5.mp3"},
+ {frase:"Adesso tocca a te!",voce:"voci/e-intro6.mp3"}
+];
+function ivLeva(k,y,on,evid){
+  var x=420;
+  return '<g id="ivl'+k+'">'+(evid?'<rect x="'+(x-18)+'" y="'+(y-18)+'" width="396" height="136" rx="40" fill="none" stroke="#FFD500" stroke-width="16"/>':'')+
+    RS(x,y,360,100,on?"#FFF3B0":"#fff",30,8,10)+'<rect x="'+(x+30)+'" y="'+(y+30)+'" width="190" height="40" rx="20" fill="#d8d8d8" '+st(5)+'/>'+
+    C(x+(on?200:50),y+50,34,on?"#FFD500":"#fff",7)+T(x+(on?200:50),y+62,on?1:0,40,K,"middle",900,0)+T(x+300,y+72,PESI[k],80,"#fff","middle",900,12)+'</g>';
+}
+function disegnaIntro(on,evid,somma,casa){
+  var s='<rect x="-100" y="-100" width="2120" height="1280" fill="#FFF6D6"/>'+
+    '<rect x="-100" y="-100" width="2120" height="1280" fill="url(#pt)"/>';
+  for(var k=0;k<4;k++)s+=ivLeva(k,150+k*135,on[k],evid===k);
+  s+=RS(1000,200,560,300,"#fff",30,8,12)+T(1280,320,somma[0],somma[0].length>7?66:110,K,"middle",900,0)+T(1280,440,somma[1],70,"#2BB24C","middle",900,0);
+  s+='<g id="ivcase">';
+  for(var i=0;i<16;i++){var x=154+100.75*i,z=ZC[i%8],lit=(casa===i);
+    s+=(lit?'<rect x="'+(x-4)+'" y="814" width="108" height="170" rx="16" fill="none" stroke="#FFD500" stroke-width="10" stroke-dasharray="14 10"/>':'')+
+      P([[x+2,862],[x+98,862],[x+50,822]],z,6)+R(x+8,862,84,106,z,6,6)+T(x+50,935,i,46,i%8===7?"#111":"#fff","middle",900,i%8===7?0:9);
+  }
+  s+='</g>'+pallinaSVG('ivpal',"#17B7B0");
+  return s;
+}
+async function parlaIntro(i,tk){
+  var d=INTRO[i],fine=Date.now()+2600;
+  if(suonoOn){try{var a=new Audio(d.voce);a.play().catch(function(){});await new Promise(function(r){a.onended=r;setTimeout(r,7000)})}catch(e){}}
+  while(Date.now()<fine&&tk===intro.tk)await sleep(100);
+}
+async function introduzione(){
+  var tk=++intro.tk,g=$('intro');intro.attiva=true;stato.mode='intro';
+  g.style.display='';g.setAttribute('pointer-events','all');
+  var on=[0,0,0,0],som=["0",""];
+  function ridisegna(evid,casa){g.innerHTML=disegnaIntro(on,evid,som,casa)+'<g id="ivskip" style="cursor:pointer"><rect x="1740" y="30" width="150" height="70" rx="20" fill="#d8d8d8" stroke="#111" stroke-width="6"/><path d="M1790 50L1820 65L1790 80Z" fill="#2C2C2C"/><path d="M1830 50V80" stroke="#2C2C2C" stroke-width="8"/></g>'}
+  ridisegna(-1,null);
+  g.insertAdjacentHTML('beforeend','<g id="ivplay" style="cursor:pointer"><circle cx="1280" cy="640" r="150" fill="#FFD500" opacity=".85"/><circle cx="1280" cy="640" r="120" fill="#E8222B" stroke="#2C2C2C" stroke-width="10"/><path d="M1245 580L1350 640L1245 700Z" fill="#fff" stroke="#2C2C2C" stroke-width="8" stroke-linejoin="round"/></g>');
+  await new Promise(function(r){intro.avvia=r});if(tk!==intro.tk)return;
+  var pl=$('ivplay');if(pl)pl.remove();
+  // 1: ogni leva vale un numero
+  var p=parlaIntro(0,tk);for(var k=0;k<4;k++){ridisegna(k,null);await sleep(750);if(tk!==intro.tk)return}
+  ridisegna(-1,null);await p;if(tk!==intro.tk)return;
+  // 2: su = conta
+  p=parlaIntro(1,tk);on[1]=1;som=["4","= 4"];ridisegna(1,null);await p;if(tk!==intro.tk)return;
+  // 3: giù = non conta
+  p=parlaIntro(2,tk);ridisegna(0,null);await p;if(tk!==intro.tk)return;
+  // 4: quattro più uno fa cinque, la pallina cade nella casa 5
+  p=parlaIntro(3,tk);on[3]=1;som=["4 + 1","= 5"];ridisegna(3,5);
+  var pa=$('ivpal');pa.setAttribute('opacity','1');pa.style.transform='translate('+(154+100.75*5+50)+'px,300px)';
+  await sleep(300);pa.style.transition='transform 1.4s ease-in';pa.style.transform='translate('+(154+100.75*5+50)+'px,840px)';
+  await p;if(tk!==intro.tk)return;
+  // 5: ogni somma è una casa
+  p=parlaIntro(4,tk);for(var c=0;c<16&&tk===intro.tk;c++){var pe=[8,4,2,1],ps=[];for(var q=0;q<4;q++){on[q]=(c>>(3-q))&1;if(on[q])ps.push(pe[q])}som=[ps.length?ps.join(' + '):'0','= '+c];ridisegna(-1,c);await sleep(420)}
+  await p;if(tk!==intro.tk)return;
+  // 6: tocca a te, pulsante illuminato
+  p=parlaIntro(5,tk);ridisegna(-1,null);
+  g.insertAdjacentHTML('beforeend','<g id="ivvia" style="cursor:pointer"><rect x="1060" y="540" width="480" height="168" rx="44" fill="#FFD500" stroke="#FFD500" stroke-width="24" opacity=".9"/>'+RS(1080,560,440,128,"#E8222B",36,8,12)+'<text x="1300" y="652" font-size="88" font-weight="900" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#2C2C2C" stroke-width="12" stroke-linejoin="round">VIA!</text></g>');
+  await p;
+}
+function chiudiIntro(){
+  intro.tk++;intro.attiva=false;var g=$('intro');g.style.display='none';g.innerHTML='';
+  try{localStorage.setItem('rami-intro','1')}catch(e){}
+  stato.mode='pronto';prepara(false);
+}
 var DISTR=[
  {nome:"cuoco",frase:"Che profumino di caramelle!",voce:"voci/e-cuoco.mp3",disegno:function(){
    return R(70,650,80,140,"#fff",10,8)+L([[110,650],[110,790]],5,K)+C(110,608,42,"#FFD9B0",8)+R(76,540,68,56,"#fff",12,8)+C(88,540,26,"#fff",8)+C(132,540,26,"#fff",8)+C(110,522,28,"#fff",8)
@@ -680,7 +751,7 @@ window.__sfondo=function(){ // i soli sfondi, come immagini (controllo gioco-acc
   return Promise.all([0,1,2,3,4].map(function(n){return new Promise(function(ok){
     var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=1280;c.height=720;c.getContext('2d').drawImage(im,0,0,1280,720);ok(c.toDataURL('image/png'))};
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1280" height="720">'+sfondo(n)+'</svg>')})}))};
-window.__rc={stato:stato,LIV:LIV,dest:dest,setLeva:setLeva,caricaLivello:caricaLivello,via:viaPremuto,indovina:indovina,clicNodo:clicNodo,CASE:CASE};
+window.__rc={intro:introduzione,stato:stato,LIV:LIV,dest:dest,setLeva:setLeva,caricaLivello:caricaLivello,via:viaPremuto,indovina:indovina,clicNodo:clicNodo,CASE:CASE};
 </script>
 </body>
 </html>
