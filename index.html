@@ -69,10 +69,10 @@ var LIV=[
  {s:0,zone:4,hid:[1,1,0,0],start:[0,0,0,0],kind:'req',
   reqs:[{txt:"Pallina alla casa blu",dest:2,col:2,say:"Cosa da fare: pallina alla casa blu."},{txt:"Pallina alla casa gialla",dest:1,col:1,say:"Adesso pallina alla casa gialla."}]},
  {s:1,zone:8,hid:[1,0,0,0],kind:'guess',parts:[
-   {preset:[0,1,0,1],free:[],say:"Dove cade la pallina? Tocca una casa!",txt:"Indovina dove cade"},
+   {preset:[0,1,0,1],free:[],say:"Dove cade la pallina? Tocca una casa!",txt:"Somma e indovina"},
    {preset:[0,1,0,1],free:[3],say:"Cambia la leva in basso. Dove va adesso?",txt:"Cambia e indovina"}]},
  {s:1,zone:16,hid:[0,0,0,0],kind:'guess',parts:[
-   {preset:[1,0,1,1],free:[],say:"Sedici case. Dove arriva la pallina?",txt:"Indovina dove cade"},
+   {preset:[1,0,1,1],free:[],say:"Sedici case. Dove arriva la pallina?",txt:"Somma e indovina"},
    {preset:[1,0,1,1],free:[0],say:"Cambia la leva in alto. Dove va adesso?",txt:"Cambia e indovina"}]},
  {s:2,zone:16,hid:[0,0,0,0],kind:'trace',start:[0,0,0,0],dest:10,
   txtA:"Risali col dito",txtB:"Metti le leve e lancia",
@@ -288,16 +288,33 @@ function aggiornaManina(){
 }
 function lampeggia(k,on){var lv=$('leva'+k);if(!lv)return;var c=lv.getAttribute('class').replace(' lampeggia','');lv.setAttribute('class',c+(on?' lampeggia':''))}
 function spegniLampi(){for(var k=0;k<4;k++)lampeggia(k,false)}
+/*VOCEG*/var VOCEG={"Casa piena!": "g000.mp3", "Ecco le leve!": "g001.mp3", "Gioco finito! Evviva!": "g002.mp3", "Guarda dove va!": "g003.mp3", "Guarda!": "g004.mp3", "Livello finito!": "g005.mp3", "Oh! Riprova!": "g006.mp3", "Segui la strada!": "g007.mp3", "Tocca a te!": "g008.mp3", "VIA!": "g009.mp3", "Dove cade?": "g010.mp3", "Qui!": "g011.mp3", "Su!": "g012.mp3", "Tredici.": "g013.mp3", "Nove.": "g014.mp3", "Sei.": "g015.mp3", "Indovinato! È Casa Budino.": "g016.mp3", "Indovinato! È Casa Calzino.": "g017.mp3", "Indovinato! È Casa Bollicina.": "g018.mp3", "Indovinato! È Casa Pigiama.": "g019.mp3", "Indovinato! È Casa Frittella.": "g020.mp3", "Indovinato! È Casa Ombrello.": "g021.mp3", "Indovinato! È Casa Pomodoro.": "g022.mp3", "Indovinato! È Casa Pisello.": "g023.mp3", "Indovinato! È Casa Cuscino.": "g024.mp3", "Indovinato! È Casa Ciambella.": "g025.mp3", "Indovinato! È Casa Gelatina.": "g026.mp3", "Indovinato! È Casa Pantofola.": "g027.mp3", "Indovinato! È Casa Spaghetto.": "g028.mp3", "Indovinato! È Casa Trottola.": "g029.mp3", "Indovinato! È Casa Pentolone.": "g030.mp3", "Indovinato! È Casa Fischietto.": "g031.mp3", "È arrivata a Casa Budino! Guarda le leve.": "g032.mp3", "È arrivata a Casa Calzino! Guarda le leve.": "g033.mp3", "È arrivata a Casa Bollicina! Guarda le leve.": "g034.mp3", "È arrivata a Casa Pigiama! Guarda le leve.": "g035.mp3", "È arrivata a Casa Frittella! Guarda le leve.": "g036.mp3", "È arrivata a Casa Ombrello! Guarda le leve.": "g037.mp3", "È arrivata a Casa Pomodoro! Guarda le leve.": "g038.mp3", "È arrivata a Casa Pisello! Guarda le leve.": "g039.mp3", "È arrivata a Casa Cuscino! Guarda le leve.": "g040.mp3", "È arrivata a Casa Ciambella! Guarda le leve.": "g041.mp3", "È arrivata a Casa Gelatina! Guarda le leve.": "g042.mp3", "È arrivata a Casa Pantofola! Guarda le leve.": "g043.mp3", "È arrivata a Casa Spaghetto! Guarda le leve.": "g044.mp3", "È arrivata a Casa Trottola! Guarda le leve.": "g045.mp3", "È arrivata a Casa Pentolone! Guarda le leve.": "g046.mp3", "È arrivata a Casa Fischietto! Guarda le leve.": "g047.mp3", "Oh, Casa Budino! Riprova.": "g048.mp3", "Oh, Casa Calzino! Riprova.": "g049.mp3", "Oh, Casa Bollicina! Riprova.": "g050.mp3", "Oh, Casa Pigiama! Riprova.": "g051.mp3", "Oh, Casa Frittella! Riprova.": "g052.mp3", "Oh, Casa Ombrello! Riprova.": "g053.mp3", "Oh, Casa Pomodoro! Riprova.": "g054.mp3", "Oh, Casa Pisello! Riprova.": "g055.mp3", "Oh, Casa Cuscino! Riprova.": "g056.mp3", "Oh, Casa Ciambella! Riprova.": "g057.mp3", "Oh, Casa Gelatina! Riprova.": "g058.mp3", "Oh, Casa Pantofola! Riprova.": "g059.mp3", "Oh, Casa Spaghetto! Riprova.": "g060.mp3", "Oh, Casa Trottola! Riprova.": "g061.mp3", "Oh, Casa Pentolone! Riprova.": "g062.mp3", "Oh, Casa Fischietto! Riprova.": "g063.mp3", "Questa è la casa rossa. Riprova!": "g064.mp3", "Questa è la casa gialla. Riprova!": "g065.mp3", "Questa è la casa blu. Riprova!": "g066.mp3", "Questa è la casa verde. Riprova!": "g067.mp3", "Questa è la casa arancione. Riprova!": "g068.mp3", "Questa è la casa viola. Riprova!": "g069.mp3", "Questa è la casa rosa. Riprova!": "g070.mp3", "Questa è la casa bianca. Riprova!": "g071.mp3", "È arrivata a Casa Budino. Riprova!": "g072.mp3", "È arrivata a Casa Calzino. Riprova!": "g073.mp3", "È arrivata a Casa Bollicina. Riprova!": "g074.mp3", "È arrivata a Casa Pigiama. Riprova!": "g075.mp3", "È arrivata a Casa Frittella. Riprova!": "g076.mp3", "È arrivata a Casa Ombrello. Riprova!": "g077.mp3", "È arrivata a Casa Pomodoro. Riprova!": "g078.mp3", "È arrivata a Casa Pisello. Riprova!": "g079.mp3", "È arrivata a Casa Cuscino. Riprova!": "g080.mp3", "È arrivata a Casa Ciambella. Riprova!": "g081.mp3", "È arrivata a Casa Gelatina. Riprova!": "g082.mp3", "È arrivata a Casa Pantofola. Riprova!": "g083.mp3", "È arrivata a Casa Spaghetto. Riprova!": "g084.mp3", "È arrivata a Casa Trottola. Riprova!": "g085.mp3", "È arrivata a Casa Pentolone. Riprova!": "g086.mp3", "È arrivata a Casa Fischietto. Riprova!": "g087.mp3", "Questa casa è rossa. Cerca la casa arancione!": "g088.mp3", "Questa casa è gialla. Cerca la casa arancione!": "g089.mp3", "Questa casa è blu. Cerca la casa arancione!": "g090.mp3", "Questa casa è verde. Cerca la casa arancione!": "g091.mp3", "Questa casa è arancione. Cerca la casa arancione!": "g092.mp3", "Questa casa è viola. Cerca la casa arancione!": "g093.mp3", "Questa casa è rosa. Cerca la casa arancione!": "g094.mp3", "Questa casa è bianca. Cerca la casa arancione!": "g095.mp3", "Questa casa è rossa. Cerca la casa bianca!": "g096.mp3", "Questa casa è gialla. Cerca la casa bianca!": "g097.mp3", "Questa casa è blu. Cerca la casa bianca!": "g098.mp3", "Questa casa è verde. Cerca la casa bianca!": "g099.mp3", "Questa casa è arancione. Cerca la casa bianca!": "g100.mp3", "Questa casa è viola. Cerca la casa bianca!": "g101.mp3", "Questa casa è rosa. Cerca la casa bianca!": "g102.mp3", "Questa casa è bianca. Cerca la casa bianca!": "g103.mp3", "Questa casa è rossa. Cerca la casa blu!": "g104.mp3", "Questa casa è gialla. Cerca la casa blu!": "g105.mp3", "Questa casa è blu. Cerca la casa blu!": "g106.mp3", "Questa casa è verde. Cerca la casa blu!": "g107.mp3", "Questa casa è arancione. Cerca la casa blu!": "g108.mp3", "Questa casa è viola. Cerca la casa blu!": "g109.mp3", "Questa casa è rosa. Cerca la casa blu!": "g110.mp3", "Questa casa è bianca. Cerca la casa blu!": "g111.mp3", "Questa casa è rossa. Cerca la casa viola!": "g112.mp3", "Questa casa è gialla. Cerca la casa viola!": "g113.mp3", "Questa casa è blu. Cerca la casa viola!": "g114.mp3", "Questa casa è verde. Cerca la casa viola!": "g115.mp3", "Questa casa è arancione. Cerca la casa viola!": "g116.mp3", "Questa casa è viola. Cerca la casa viola!": "g117.mp3", "Questa casa è rosa. Cerca la casa viola!": "g118.mp3", "Questa casa è bianca. Cerca la casa viola!": "g119.mp3", "Ora tocca alla casa zero!": "g120.mp3", "Ora tocca alla casa uno!": "g121.mp3", "Ora tocca alla casa due!": "g122.mp3", "Ora tocca alla casa tre!": "g123.mp3", "Zero caramelle!": "g124.mp3", "uno: uno! Ne servono tredici.": "g125.mp3", "due: due! Ne servono tredici.": "g126.mp3", "due più uno: tre! Ne servono tredici.": "g127.mp3", "quattro: quattro! Ne servono tredici.": "g128.mp3", "quattro più uno: cinque! Ne servono tredici.": "g129.mp3", "quattro più due: sei! Ne servono tredici.": "g130.mp3", "quattro più due più uno: sette! Ne servono tredici.": "g131.mp3", "otto: otto! Ne servono tredici.": "g132.mp3", "otto più uno: nove! Ne servono tredici.": "g133.mp3", "otto più due: dieci! Ne servono tredici.": "g134.mp3", "otto più due più uno: undici! Ne servono tredici.": "g135.mp3", "otto più quattro: dodici! Ne servono tredici.": "g136.mp3", "otto più quattro più uno: tredici! Ne servono tredici.": "g137.mp3", "otto più quattro più due: quattordici! Ne servono tredici.": "g138.mp3", "otto più quattro più due più uno: quindici! Ne servono tredici.": "g139.mp3", "uno: uno! Ne servono nove.": "g140.mp3", "due: due! Ne servono nove.": "g141.mp3", "due più uno: tre! Ne servono nove.": "g142.mp3", "quattro: quattro! Ne servono nove.": "g143.mp3", "quattro più uno: cinque! Ne servono nove.": "g144.mp3", "quattro più due: sei! Ne servono nove.": "g145.mp3", "quattro più due più uno: sette! Ne servono nove.": "g146.mp3", "otto: otto! Ne servono nove.": "g147.mp3", "otto più uno: nove! Ne servono nove.": "g148.mp3", "otto più due: dieci! Ne servono nove.": "g149.mp3", "otto più due più uno: undici! Ne servono nove.": "g150.mp3", "otto più quattro: dodici! Ne servono nove.": "g151.mp3", "otto più quattro più uno: tredici! Ne servono nove.": "g152.mp3", "otto più quattro più due: quattordici! Ne servono nove.": "g153.mp3", "otto più quattro più due più uno: quindici! Ne servono nove.": "g154.mp3", "uno: uno! Ne servono sei.": "g155.mp3", "due: due! Ne servono sei.": "g156.mp3", "due più uno: tre! Ne servono sei.": "g157.mp3", "quattro: quattro! Ne servono sei.": "g158.mp3", "quattro più uno: cinque! Ne servono sei.": "g159.mp3", "quattro più due: sei! Ne servono sei.": "g160.mp3", "quattro più due più uno: sette! Ne servono sei.": "g161.mp3", "otto: otto! Ne servono sei.": "g162.mp3", "otto più uno: nove! Ne servono sei.": "g163.mp3", "otto più due: dieci! Ne servono sei.": "g164.mp3", "otto più due più uno: undici! Ne servono sei.": "g165.mp3", "otto più quattro: dodici! Ne servono sei.": "g166.mp3", "otto più quattro più uno: tredici! Ne servono sei.": "g167.mp3", "otto più quattro più due: quattordici! Ne servono sei.": "g168.mp3", "otto più quattro più due più uno: quindici! Ne servono sei.": "g169.mp3", "Fai tredici!": "g170.mp3", "Fai nove!": "g171.mp3", "Fai sei!": "g172.mp3", "Somma! Dove cade?": "g173.mp3"};/*FINEVOCEG*/
+var guidaAud=null;
+function fermaGuida(){if(guidaAud){try{guidaAud.pause()}catch(e){}guidaAud=null}}
+function dici(t){
+  fermaGuida();if(!suonoOn||stato.mode==='intro'||intro.attiva)return;
+  var m=/^Fai (\d+)!$/.exec(t),k=m?'Fai '+NUM[+m[1]]+'!':t;
+  var f=VOCEG[k];if(!f)return;
+  var a=new Audio('voci/'+f);guidaAud=a;a.play().catch(function(){})}
 function setBolla(t,casa){
   var tag=$('bollaCasa');if(!tag){var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','bollaCasa');$('bolla').appendChild(g);tag=g}
-  if(casa===undefined||casa===null)tag.innerHTML='';
-  else{var z=ZC[casa%8];tag.innerHTML='<g transform="translate(1076,142) scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+T(50,148,casa,52,casa%8===7?"#111":"#fff","middle",900,casa%8===7?0:10)+'</g>'}
-  setBollaT(t,casa!==undefined&&casa!==null)}
+  stato.bollaCasa=(casa!==undefined&&casa!==null)?casa:null;
+  setBollaT(t,stato.bollaCasa!==null)}
+// il fumetto si adatta al testo: mai scritte o disegni fuori dai bordi (Valerio 18/12/2026)
+function misuraTesto(r,size){var e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('font-size',size);e.setAttribute('font-weight','900');e.textContent=r;svg.appendChild(e);var w=e.getComputedTextLength();e.remove();return w}
 function setBollaT(t,conCasa){
-  var parole=t.split(' '),righe=[],cur='';
-  parole.forEach(function(p){if((cur+' '+p).trim().length>13&&cur){righe.push(cur);cur=p}else cur=(cur+' '+p).trim()});if(cur)righe.push(cur);
-  var size=righe.length>3?25:(righe.length>2?30:(righe.length>1?36:56)),h=size*1.08,y0=176-(righe.length-1)*h/2+size*.3,cx=conCasa?1262:1206;
-  $('bollaT').innerHTML=righe.map(function(r,i){return '<text x="'+cx+'" y="'+(y0+i*h)+'" font-size="'+size+'" font-weight="900" fill="'+K+'" text-anchor="middle">'+r+'</text>'}).join('');
+  dici(t);
+  var maxW=conCasa?206:290,righe,size=56,h;
+  function spezza(sz){var parole=t.split(' '),R_=[],cur='';parole.forEach(function(p){var prova=(cur+' '+p).trim();if(cur&&misuraTesto(prova,sz)>maxW){R_.push(cur);cur=p}else cur=prova});if(cur)R_.push(cur);return R_}
+  var tent=[56,46,38,32,28,24];
+  for(var i=0;i<tent.length;i++){size=tent[i];righe=spezza(size);var okw=righe.every(function(r){return misuraTesto(r,size)<=maxW});if(okw&&(righe.length===1||size<=38)&&righe.length*size*1.12<=(conCasa?150:130))break}
+  h=Math.max(conCasa?172:96,righe.length*size*1.22+36);
+  var x0=1040,x1=1362,y0=130,y1=y0+h;
+  $('bolla').firstChild.setAttribute('d','M'+(x0+22)+','+y0+' H'+(x1-22)+' a22,22 0 0 1 22,22 V'+(y1-22)+' a22,22 0 0 1 -22,22 H1200 l-40,40 l8,-40 H'+(x0+22)+' a22,22 0 0 1 -22,-22 V'+(y0+22)+' a22,22 0 0 1 22,-22 z');
+  var tag=$('bollaCasa'),cx=conCasa?1246:1201;
+  if(conCasa){var z=ZC[stato.bollaCasa%8],cy=y0+(h-109)/2;tag.innerHTML='<g transform="translate(1062,'+cy+') scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+T(50,148,stato.bollaCasa,52,stato.bollaCasa%8===7?"#111":"#fff","middle",900,stato.bollaCasa%8===7?0:10)+'</g>'}else tag.innerHTML='';
+  var lh=size*1.22,ty=y0+h/2-(righe.length-1)*lh/2+size*.34;
+  $('bollaT').innerHTML=righe.map(function(r,i){return '<text x="'+cx+'" y="'+(ty+i*lh)+'" font-size="'+size+'" font-weight="900" fill="'+K+'" text-anchor="middle">'+r+'</text>'}).join('');
 }
 function c0(items,u){return stato.liv+':'+u+':'+items[u].txt}
 function disegnaLista(items,extra){
@@ -392,7 +409,7 @@ async function schiaccia(d){ // la pallina sbatte e si schiaccia: si capisce che
 svg.addEventListener('pointerdown',function(e){
   var t=e.target.closest&&e.target.closest.bind(e.target);if(!t)return;
   var lv=t('.leva');if(lv){var k=+lv.getAttribute('data-k');if(stato.mode==='libero'||stato.mode==='guess-casa'||stato.mode==='trace-b'){if(!stato.lock[k]&&!cfg().hid[k]){setLeva(k,1-stato.leve[k]);scintilleLeva(k,stato.leve[k]);spegniLampi();stato.tImpr=0;}}e.preventDefault();return}
-  if(intro.attiva){if(t('#ivplay')&&intro.avvia){var r=intro.avvia;intro.avvia=null;r();return}if(t('#ivskip')||t('#ivvia')){chiudiIntro()}return}
+  if(intro.attiva){if(t('#ivplay')&&intro.avvia){var r=intro.avvia;intro.avvia=null;r();return}if(t('#ivskip')||t('#ivvia')){chiudiIntro();return}if(intro.pratica){var lk=t('[data-ivk]');if(lk&&intro.toggle){intro.toggle(+lk.getAttribute('data-ivk'));return}if(t('#ivgo')&&intro.vai){var r2=intro.vai;intro.vai=null;r2();return}}return}
   if(t('#stop')){stop();return}
   if(t('#muto')){commutaSuono();return}
   if(t('#home')){location.href='/giochi-junior/';return}
@@ -430,7 +447,7 @@ function applicaStart(){var c=cfg();stato.leve=(c.start||[0,0,0,0]).slice();stat
 function salva(){try{localStorage.setItem('rami-liv',String(stato.liv))}catch(e){}}
 var intro={tk:0,attiva:false};
 function caricaLivello(n){
-  if(intro.attiva){intro.tk++;intro.attiva=false;var gi=$('intro');gi.style.display='none';gi.innerHTML=''}
+  if(intro.attiva){intro.tk++;intro.attiva=false;intro.pratica=false;fermaIntroVoce();var gi=$('intro');gi.style.display='none';gi.innerHTML=''}
   stato.tok++;stato.liv=n;setupLivello();applicaStart();prepara(false);
 }
 async function prepara(soloRiprendi){
@@ -441,7 +458,8 @@ async function prepara(soloRiprendi){
     if(c.tut&&stato.ri===0&&!stato.tutFatto&&!soloRiprendi){await tutorial();if(tk!==stato.tok)return}
     if(c.kind==='trace'){stato.mode='trace-b'}else stato.mode='libero';
     if(r.col!==undefined)coloraPallina(r.col);
-    listaReq();setBolla(c.num?String(r.dest):'Qui!',c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
+    listaReq();setBolla(c.num?'Fai '+r.dest+'!':'Qui!',c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
+    if(c.num){var tkA=stato.tok,riA=stato.ri;setTimeout(function(){if(tkA===stato.tok&&riA===stato.ri&&stato.mode==='libero')aiutoLeva(r.dest)},10000)}
   }else if(c.kind==='guess'){
     var p=c.parts[stato.parte];stato.leve=p.preset.slice();stato.lock=[1,1,1,1];p.free.forEach(function(k){stato.lock[k]=0});disegnaLeve();
     stato.mode='guess';mostraAttesa(true);setBolla('Dove cade?');viaStato(p.free.length?'luce':'spento','VIA!');
@@ -639,85 +657,139 @@ setInterval(function(){
 var suonoOn=true,musica=null;
 function avviaMusica(){
   if(!suonoOn)return;
-  if(!musica){musica=new Audio('audio/musica-fumetto.mp3');musica.loop=true;musica.volume=.16}
+  if(!musica){musica=new Audio('audio/musica-fumetto.mp3');musica.loop=true;musica.volume=.06}
   musica.play().catch(function(){});
 }
 function disegnaMuto(){
   var g=$('muto');if(!g)return;
   g.innerHTML=C(240,140,44,suonoOn?"#FFC300":"#d8d8d8",8)+'<path d="M222 128H232L246 116V164L232 152H222Z" fill="#2C2C2C"/>'+(suonoOn?'<path d="M254 126Q266 140 254 154M262 118Q282 140 262 162" fill="none" stroke="#2C2C2C" stroke-width="6" stroke-linecap="round"/>':'<path d="M254 124L282 156M282 124L254 156" stroke="#E8222B" stroke-width="8" stroke-linecap="round"/>')+'<circle cx="240" cy="140" r="52" fill="transparent"/>';
 }
-function commutaSuono(){suonoOn=!suonoOn;if(musica){if(suonoOn)musica.play().catch(function(){});else musica.pause()}disegnaMuto()}
+function commutaSuono(){suonoOn=!suonoOn;if(!suonoOn){fermaIntroVoce();fermaGuida()}if(musica){if(suonoOn)musica.play().catch(function(){});else musica.pause()}disegnaMuto()}
 document.addEventListener('pointerdown',function(){avviaMusica()},{once:false});
 document.addEventListener('keydown',function(){avviaMusica()});
 window.addEventListener('load',function(){avviaMusica();disegnaMuto()});
 document.addEventListener('visibilitychange',function(){if(musica){if(document.hidden)musica.pause();else if(suonoOn)musica.play().catch(function(){})}});
 
-// ---------- introduzione: cosa sono i numeri binari e come funziona il gioco (Valerio 17/12/2026: «devi prima spiegare…») ----------
-var INTRO=[
- {frase:"Ogni leva vale un numero: otto, quattro, due, uno.",voce:"voci/e-intro1.mp3"},
- {frase:"Se la leva è su, il numero conta.",voce:"voci/e-intro2.mp3"},
- {frase:"Se la leva è giù, non conta.",voce:"voci/e-intro3.mp3"},
- {frase:"Quattro più uno fa cinque.",voce:"voci/e-intro4.mp3"},
- {frase:"Ogni somma è una casa.",voce:"voci/e-intro5.mp3"},
- {frase:"Adesso tocca a te!",voce:"voci/e-intro6.mp3"}
-];
-function ivLeva(k,y,on,evid){
-  var x=420;
-  return '<g id="ivl'+k+'">'+(evid?'<rect x="'+(x-18)+'" y="'+(y-18)+'" width="396" height="136" rx="40" fill="none" stroke="#FFD500" stroke-width="16"/>':'')+
-    RS(x,y,360,100,on?"#FFF3B0":"#fff",30,8,10)+'<rect x="'+(x+30)+'" y="'+(y+30)+'" width="190" height="40" rx="20" fill="#d8d8d8" '+st(5)+'/>'+
-    C(x+(on?200:50),y+50,34,on?"#FFD500":"#fff",7)+T(x+(on?200:50),y+62,on?1:0,40,K,"middle",900,0)+T(x+300,y+72,PESI[k],80,"#fff","middle",900,12)+'</g>';
+// ---------- introduzione: cosa sono i numeri binari, a cosa servono, come funziona il gioco; poi si prova (Valerio 18/12/2026) ----------
+var PRAT=[{t:3,on:[0,0,1,1]},{t:6,on:[0,1,1,0]},{t:9,on:[1,0,0,1]},{t:13,on:[1,1,0,1]}];
+var introAud=null;
+function fermaIntroVoce(){if(introAud){try{introAud.pause()}catch(e){}introAud=null}}
+function suonaIntro(k,tk){
+  return new Promise(function(res){
+    var fin=false;function f(){if(!fin){fin=true;res()}}
+    if(!suonoOn||tk!==intro.tk){setTimeout(f,1800);return}
+    var a=new Audio('voci/e-'+k+'.mp3');introAud=a;
+    a.onended=f;a.onerror=function(){setTimeout(f,1800)};setTimeout(f,14000);a.play().catch(function(){setTimeout(f,1800)});
+  });
 }
-function disegnaIntro(on,evid,somma,casa){
-  var s='<rect x="-100" y="-100" width="2120" height="1280" fill="#FFF6D6"/>'+
-    '<rect x="-100" y="-100" width="2120" height="1280" fill="url(#pt)"/>';
+function sw(cx,cy,w,on){var h=w*.42,r=h/2,kx=on?cx+w/2-r:cx-w/2+r;
+  return R(cx-w/2,cy-h/2,w,h,on?"#FFD500":"#fff",r,8)+C(kx,cy,r*.8,on?"#fff":"#d8d8d8",7)+T(kx,cy+r*.32,on?1:0,r*.95,K,"middle",900,0)}
+function lampada(cx,cy,on){
+  var s='';if(on)for(var i=0;i<10;i++){var a=i*Math.PI/5;s+='<line x1="'+(cx+110*Math.cos(a))+'" y1="'+(cy+110*Math.sin(a))+'" x2="'+(cx+150*Math.cos(a))+'" y2="'+(cy+150*Math.sin(a))+'" stroke="#FFD500" stroke-width="12" stroke-linecap="round"/>'}
+  return s+C(cx,cy,90,on?"#FFD500":"#d8d8d8",8)+R(cx-45,cy+85,90,50,"#6E7C6D",10,8)}
+function sfondoIntro(){return '<rect x="-100" y="-100" width="2120" height="1280" fill="#FFF6D6"/><rect x="-100" y="-100" width="2120" height="1280" fill="url(#pt)"/>'}
+function schedaIntro(x,y,disegno,cifre){return RS(x,y,420,420,"#fff",30,8,12)+disegno+T(x+210,y+385,cifre,56,K,"middle",900,0)}
+var IC_NUM=function(x,y){return T(x+210,y+250,7,260,"#E8222B","middle",900,14)};
+var IC_FOTO=function(x,y){var m=["01100110","11111111","11111111","11111111","01111110","00111100","00011000","00000000"],s='';
+  m.forEach(function(r,j){r.split('').forEach(function(c,i){if(c==='1')s+='<rect x="'+(x+85+i*31)+'" y="'+(y+60+j*31)+'" width="31" height="31" fill="#E8222B" stroke="#111" stroke-width="3"/>'})});return s};
+var IC_MUS=function(x,y){return C(x+160,y+260,50,"#8A3FD1",8)+R(x+200,y+80,22,180,"#8A3FD1",6,8)+P([[x+222,y+80],[x+320,y+130],[x+320,y+190],[x+222,y+140]],"#8A3FD1",8)};
+function disegnaIntro(on,evid,somma,casa,o){
+  o=o||{};var s=sfondoIntro();
   for(var k=0;k<4;k++)s+=ivLeva(k,150+k*135,on[k],evid===k);
-  s+=RS(1000,200,560,300,"#fff",30,8,12)+T(1280,320,somma[0],somma[0].length>7?66:110,K,"middle",900,0)+T(1280,440,somma[1],70,"#2BB24C","middle",900,0);
+  if(o.freccia)o.freccia.forEach(function(k){var y=150+k*135+50;s+='<g class="man-a"><polygon points="180,'+(y-28)+' 260,'+(y-28)+' 260,'+(y-52)+' 330,'+y+' 260,'+(y+52)+' 260,'+(y+28)+' 180,'+(y+28)+'" fill="#FFD500" stroke="#111" stroke-width="8" stroke-linejoin="round"/></g>'});
+  if(o.bers!==undefined){
+    s+=RS(1000,200,560,300,"#fff",30,8,12)+'<g transform="translate(1040 215) scale(1.2)">'+P([[2,70],[98,70],[50,10]],ZC[o.bers%8],8)+R(8,70,84,106,ZC[o.bers%8],8,8)+T(50,148,o.bers,52,o.bers%8===7?"#111":"#fff","middle",900,o.bers%8===7?0:10)+'</g>'+
+      T(1420,330,"=",110,K,"middle",900,0)+T(1420,330,"",10,K)+T(1480,330,o.bers,150,"#2BB24C","middle",900,0)+T(1280,460,somma[0],somma[0].length>9?44:54,"#6E7C6D","middle",900,0);
+  }else s+=RS(1000,200,560,300,"#fff",30,8,12)+T(1280,320,somma[0],somma[0].length>7?66:110,K,"middle",900,0)+T(1280,440,somma[1],70,"#2BB24C","middle",900,0);
   s+='<g id="ivcase">';
   for(var i=0;i<16;i++){var x=154+100.75*i,z=ZC[i%8],lit=(casa===i);
     s+=(lit?'<rect x="'+(x-4)+'" y="814" width="108" height="170" rx="16" fill="none" stroke="#FFD500" stroke-width="10" stroke-dasharray="14 10"/>':'')+
       P([[x+2,862],[x+98,862],[x+50,822]],z,6)+R(x+8,862,84,106,z,6,6)+T(x+50,935,i,46,i%8===7?"#111":"#fff","middle",900,i%8===7?0:9);
   }
-  s+='</g>'+pallinaSVG('ivpal',"#17B7B0");
-  return s;
+  return s+'</g>'+pallinaSVG('ivpal',"#17B7B0");
 }
-async function parlaIntro(i,tk){
-  var d=INTRO[i],fine=Date.now()+2600;
-  if(suonoOn){try{var a=new Audio(d.voce);a.play().catch(function(){});await new Promise(function(r){a.onended=r;setTimeout(r,7000)})}catch(e){}}
-  while(Date.now()<fine&&tk===intro.tk)await sleep(100);
-}
+function sommaDi(on){var ps=[];for(var q=0;q<4;q++)if(on[q])ps.push(PESI[q]);var t=ps.reduce(function(a,b){return a+b},0);return [ps.length?ps.join(' + ')+' = '+t:'0',t]}
 async function introduzione(){
-  var tk=++intro.tk,g=$('intro');intro.attiva=true;stato.mode='intro';
+  var tk=++intro.tk,g=$('intro');intro.attiva=true;intro.pratica=false;stato.mode='intro';
   g.style.display='';g.setAttribute('pointer-events','all');
-  var on=[0,0,0,0],som=["0",""];
-  function ridisegna(evid,casa){g.innerHTML=disegnaIntro(on,evid,som,casa)+'<g id="ivskip" style="cursor:pointer"><rect x="1740" y="30" width="150" height="70" rx="20" fill="#d8d8d8" stroke="#111" stroke-width="6"/><path d="M1790 50L1820 65L1790 80Z" fill="#2C2C2C"/><path d="M1830 50V80" stroke="#2C2C2C" stroke-width="8"/></g>'}
-  ridisegna(-1,null);
-  g.insertAdjacentHTML('beforeend','<g id="ivplay" style="cursor:pointer"><circle cx="1280" cy="640" r="150" fill="#FFD500" opacity=".85"/><circle cx="1280" cy="640" r="120" fill="#E8222B" stroke="#2C2C2C" stroke-width="10"/><path d="M1245 580L1350 640L1245 700Z" fill="#fff" stroke="#2C2C2C" stroke-width="8" stroke-linejoin="round"/></g>');
-  await new Promise(function(r){intro.avvia=r});if(tk!==intro.tk)return;
-  var pl=$('ivplay');if(pl)pl.remove();
-  // 1: ogni leva vale un numero
-  var p=parlaIntro(0,tk);for(var k=0;k<4;k++){ridisegna(k,null);await sleep(750);if(tk!==intro.tk)return}
-  ridisegna(-1,null);await p;if(tk!==intro.tk)return;
-  // 2: su = conta
-  p=parlaIntro(1,tk);on[1]=1;som=["4","= 4"];ridisegna(1,null);await p;if(tk!==intro.tk)return;
-  // 3: giù = non conta
-  p=parlaIntro(2,tk);ridisegna(0,null);await p;if(tk!==intro.tk)return;
-  // 4: quattro più uno fa cinque, la pallina cade nella casa 5
-  p=parlaIntro(3,tk);on[3]=1;som=["4 + 1","= 5"];ridisegna(3,5);
-  var pa=$('ivpal');pa.setAttribute('opacity','1');pa.style.transform='translate('+(154+100.75*5+50)+'px,300px)';
-  await sleep(300);pa.style.transition='transform 1.4s ease-in';pa.style.transform='translate('+(154+100.75*5+50)+'px,840px)';
-  await p;if(tk!==intro.tk)return;
-  // 5: ogni somma è una casa
-  p=parlaIntro(4,tk);for(var c=0;c<16&&tk===intro.tk;c++){var pe=[8,4,2,1],ps=[];for(var q=0;q<4;q++){on[q]=(c>>(3-q))&1;if(on[q])ps.push(pe[q])}som=[ps.length?ps.join(' + '):'0','= '+c];ridisegna(-1,c);await sleep(420)}
-  await p;if(tk!==intro.tk)return;
-  // 6: tocca a te, pulsante illuminato
-  p=parlaIntro(5,tk);ridisegna(-1,null);
-  g.insertAdjacentHTML('beforeend','<g id="ivvia" style="cursor:pointer"><rect x="1060" y="540" width="480" height="168" rx="44" fill="#FFD500" stroke="#FFD500" stroke-width="24" opacity=".9"/>'+RS(1080,560,440,128,"#E8222B",36,8,12)+'<text x="1300" y="652" font-size="88" font-weight="900" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#2C2C2C" stroke-width="12" stroke-linejoin="round">VIA!</text></g>');
-  await p;
+  var on=[0,0,0,0],som=["0",""],bers;
+  var SKIP='<g id="ivskip" style="cursor:pointer"><rect x="1740" y="30" width="150" height="70" rx="20" fill="#d8d8d8" stroke="#111" stroke-width="6"/><path d="M1790 50L1820 65L1790 80Z" fill="#2C2C2C"/><path d="M1830 50V80" stroke="#2C2C2C" stroke-width="8"/></g>';
+  function vivo(){return tk===intro.tk&&intro.attiva}
+  function lev(evid,casa,o){var sd=sommaDi(on);som=sd[1]===0&&on.join('')==='0000'?["0","= 0"]:[sd[0].split(' = ')[0],'= '+sd[1]];g.innerHTML=disegnaIntro(on,evid,som,casa,o)+SKIP}
+  function mostra(h){g.innerHTML=sfondoIntro()+h+SKIP}
+  async function cade(casa,o){
+    lev(-1,casa,o);var pa=$('ivpal');if(!pa)return;var cx=154+100.75*casa+50;
+    pa.setAttribute('opacity','1');pa.style.transform='translate('+cx+'px,300px)';await sleep(250);
+    pa.style.transition='transform 1.3s ease-in';pa.style.transform='translate('+cx+'px,840px)';await sleep(1400);
+  }
+  // pulsante play
+  mostra('<g id="ivplay" style="cursor:pointer"><circle cx="960" cy="540" r="190" fill="#FFD500" opacity=".85"/><circle cx="960" cy="540" r="150" fill="#E8222B" stroke="#2C2C2C" stroke-width="12"/><path d="M905 450L1050 540L905 630Z" fill="#fff" stroke="#2C2C2C" stroke-width="10" stroke-linejoin="round"/></g>');
+  await new Promise(function(r){intro.avvia=r});if(!vivo())return;
+  // PARTE A: cosa sono i numeri binari e a cosa servono
+  var p=suonaIntro('a1',tk);
+  for(var n=0;n<4&&vivo();n++){var h='';for(var i=0;i<6;i++)h+=sw(300+i*270,540,200,(i*7+n*5)%3===0||(i+n)%2===0);mostra(h);await sleep(900)}
+  await p;if(!vivo())return;
+  p=suonaIntro('a2',tk);
+  mostra(lampada(960,250,false)+sw(960,620,520,false)+T(960,950,"zero",110,"#6E7C6D","middle",900,0));await sleep(2600);if(!vivo())return;
+  mostra(lampada(960,250,true)+sw(960,620,520,true)+T(960,950,"uno",110,"#2BB24C","middle",900,0));await p;if(!vivo())return;
+  p=suonaIntro('a3',tk);
+  mostra(schedaIntro(110,200,IC_NUM(110,200),"1 1 1")+schedaIntro(750,200,IC_FOTO(750,200),"0 1 1 0 1 0 0")+schedaIntro(1390,200,IC_MUS(1390,200),"1 0 1 1 0 1"));
+  await p;if(!vivo())return;
+  p=suonaIntro('a4',tk);
+  mostra(RS(300,260,1320,420,"#fff",40,10,14)+T(960,540,"1 0 1 1 0 1 0",190,"#1E74D6","middle",900,0)+T(960,800,"NUMERI BINARI",120,"#E8222B","middle",900,10));
+  await p;if(!vivo())return;
+  // PARTE B: come funzionano le leve, si guarda tre volte
+  p=suonaIntro('b1',tk);lev(-1,null);await sleep(700);for(var k=0;k<4&&vivo();k++){lev(k,null);await sleep(900)}
+  await p;if(!vivo())return;
+  p=suonaIntro('b2',tk);on=[0,1,0,0];lev(1,null);await sleep(2800);if(!vivo())return;on=[0,0,0,0];lev(1,null);await p;if(!vivo())return;
+  var DEMO=[['b3',[0,1,0,1],5],['b4',[1,0,1,0],10],['b5',[1,1,1,1],15]];
+  for(var d=0;d<DEMO.length&&vivo();d++){
+    p=suonaIntro(DEMO[d][0],tk);on=[0,0,0,0];lev(-1,null);await sleep(900);
+    for(var k=0;k<4&&vivo();k++){if(DEMO[d][1][k]){on[k]=1;lev(k,null);await sleep(900)}}
+    if(!vivo())return;await cade(DEMO[d][2]);await p;if(!vivo())return;
+  }
+  // PARTE C: adesso fai tu
+  intro.pratica=true;var T0=PRAT[0],frec=null;
+  function draw(extra){frec=extra||null;lev(-1,null,{bers:T0.t,freccia:frec});g.insertAdjacentHTML('beforeend','<g id="ivgo" style="cursor:pointer"><rect x="1060" y="520" width="480" height="168" rx="44" fill="#FFD500" stroke="#FFD500" stroke-width="24" opacity=".9"/>'+RS(1080,540,440,128,"#E8222B",36,8,12)+'<text x="1300" y="632" font-size="88" font-weight="900" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#2C2C2C" stroke-width="12" stroke-linejoin="round">VIA!</text></g>')}
+  intro.toggle=function(k){on[k]=1-on[k];draw(frec)};
+  for(var n=0;n<PRAT.length&&vivo();n++){
+    T0=PRAT[n];var sbagli=0,ok=false;on=[0,0,0,0];
+    var arr=n===0?T0.on.map(function(v,k){return v?k:-1}).filter(function(k){return k>=0}):null;
+    frec=null;    draw(null);
+    await suonaIntro('pa'+n,tk);if(!vivo())return;
+    if(n===0){draw(arr);await suonaIntro('ph'+n,tk);if(!vivo())return}
+    while(vivo()&&!ok&&sbagli<3){
+      await new Promise(function(r){intro.vai=r});if(!vivo())return;
+      var tot=sommaDi(on)[1];
+      if(tot===T0.t){ok=true;intro.pratica=false;await cade(T0.t);await suonaIntro('po'+n,tk);intro.pratica=true}
+      else{
+        sbagli++;intro.pratica=false;await suonaIntro('nogiusto',tk);await suonaIntro('hai'+tot,tk);if(!vivo())return;
+        if(sbagli>=3)break;
+        on=[0,0,0,0];var giuste=T0.on.map(function(v,k){return v?k:-1}).filter(function(k){return k>=0});
+        draw(giuste);var ph=suonaIntro('ph'+n,tk);await sleep(500);
+        for(var j=0;j<giuste.length&&vivo();j++){await sleep(900);on[giuste[j]]=1;draw(giuste)}
+        await ph;if(!vivo())return;on=[0,0,0,0];draw(giuste);intro.pratica=true;
+      }
+    }
+    if(!ok&&vivo()){ // dopo tre errori la macchina lo fa e va avanti
+      on=T0.on.slice();draw(null);intro.pratica=false;await cade(T0.t);await suonaIntro('po'+n,tk);intro.pratica=true}
+  }
+  if(!vivo())return;
+  intro.pratica=false;var pf=suonaIntro('fine',tk);
+  lev(-1,null);g.insertAdjacentHTML('beforeend','<g id="ivvia" style="cursor:pointer"><rect x="1060" y="540" width="480" height="168" rx="44" fill="#FFD500" stroke="#FFD500" stroke-width="24" opacity=".9"/>'+RS(1080,560,440,128,"#E8222B",36,8,12)+'<text x="1300" y="652" font-size="88" font-weight="900" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#2C2C2C" stroke-width="12" stroke-linejoin="round">VIA!</text></g>');
+  await pf;
 }
 function chiudiIntro(){
-  intro.tk++;intro.attiva=false;var g=$('intro');g.style.display='none';g.innerHTML='';
+  intro.tk++;intro.attiva=false;intro.pratica=false;fermaIntroVoce();var g=$('intro');g.style.display='none';g.innerHTML='';
   try{localStorage.setItem('rami-intro','1')}catch(e){}
   stato.mode='pronto';prepara(false);
+}
+
+function ivLeva(k,y,on,evid){
+  var x=420;
+  return '<g id="ivl'+k+'" data-ivk="'+k+'" style="cursor:pointer">'+(evid?'<rect x="'+(x-18)+'" y="'+(y-18)+'" width="396" height="136" rx="40" fill="none" stroke="#FFD500" stroke-width="16"/>':'')+
+    RS(x,y,360,100,on?"#FFF3B0":"#fff",30,8,10)+'<rect x="'+(x+30)+'" y="'+(y+30)+'" width="190" height="40" rx="20" fill="#d8d8d8" '+st(5)+'/>'+
+    C(x+(on?200:50),y+50,34,on?"#FFD500":"#fff",7)+T(x+(on?200:50),y+62,on?1:0,40,K,"middle",900,0)+T(x+300,y+72,PESI[k],80,"#fff","middle",900,12)+'</g>';
 }
 var DISTR=[
  {nome:"cuoco",frase:"Che profumino di caramelle!",voce:"voci/e-cuoco.mp3",disegno:function(){
