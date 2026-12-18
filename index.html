@@ -216,14 +216,14 @@ function buildBurst(text,kind){
   var cx=960,cy=540,o='';
   var fuori={toc:"#E8222B",ok:"#2BB24C",no:"#1E74D6",fine:"#E8222B",mega:"#8A3FD1"}[kind]||"#E8222B";
   function stella(r1,r2,n,ph,dx,dy){var pts=[];for(var k=0;k<n*2;k++){var a=Math.PI*k/n+ph,r=(k%2===0?r1:r2)*(1+0.12*Math.sin(k*2.3));pts.push([cx+(dx||0)+r*Math.cos(a),cy+(dy||0)+r*Math.sin(a)])}return pts}
-  for(var k=0;k<26;k++){var a=2*Math.PI*k/26;o+='<polygon points="'+(cx+380*Math.cos(a))+','+(cy+380*Math.sin(a))+' '+(cx+1500*Math.cos(a-.03))+','+(cy+1500*Math.sin(a-.03))+' '+(cx+1500*Math.cos(a+.03))+','+(cy+1500*Math.sin(a+.03))+'" fill="#111" opacity=".85"/>'}
+  for(var k=0;k<26;k++){var a=2*Math.PI*k/26;o+='<polygon points="'+(cx+380*Math.cos(a))+','+(cy+380*Math.sin(a))+' '+(cx+780*Math.cos(a-.04))+','+(cy+780*Math.sin(a-.04))+' '+(cx+780*Math.cos(a+.04))+','+(cy+780*Math.sin(a+.04))+'" fill="#111" opacity=".85"/>'}
   o+=P(stella(560,325,13,0.1,20,22),K,0)+P(stella(560,325,13,0.1),fuori,9)+P(stella(455,260,13,0.1),"#FFD500",8);
   o+='<defs><pattern id="rt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="6" fill="#FF8A00"/></pattern></defs>'+P(stella(455,260,13,0.1),"url(#rt)",0);
   var righe=text.split(' ');if(righe.length>1&&text.length<=8)righe=[text];
   var mx=Math.max.apply(null,righe.map(function(r){return r.length})),size=Math.min(290,Math.round(780/(mx*.7)));
   var h=size*.95,y0=cy+size*.32-(righe.length-1)*h/2;
   o+='<g transform="rotate(-9 '+cx+' '+cy+')">'+righe.map(function(r,i){return T(cx+10,y0+i*h+10,r,size,K,"middle",900)+T(cx,y0+i*h,r,size,"#fff","middle",900,Math.round(size/14))}).join('')+'</g>';
-  return o;
+  return '<g transform="translate('+cx+' '+cy+') scale(.45) translate('+(-cx)+' '+(-cy)+')">'+o+'</g>';
 }
 
 var svg=document.getElementById('s');
@@ -293,11 +293,14 @@ var guidaAud=null;
 function sfx(k,v){if(!suonoOn)return;try{var a=new Audio('audio/sfx/'+k+'.mp3');a.volume=v||.5;a.play().catch(function(){})}catch(e){}}
 function frecciaVia(on){var o=$('frVia');if(o)o.remove();if(!on)return;var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','frVia');g.innerHTML='<g class="man-a"><polygon points="1290,612 1350,612 1350,588 1420,640 1350,692 1350,668 1290,668" fill="#FFD500" stroke="#111" stroke-width="8" stroke-linejoin="round"/></g>';$('via').parentNode.appendChild(g)}
 function fermaGuida(){if(guidaAud){try{guidaAud.pause()}catch(e){}guidaAud=null}}
+var guidaFine=Promise.resolve();
 function dici(t){
-  fermaGuida();if(!suonoOn||stato.mode==='intro'||intro.attiva)return;
+  fermaGuida();guidaFine=sleep(2800);if(!suonoOn||stato.mode==='intro'||intro.attiva)return;
   var m=/^Fai (\d+)!$/.exec(t),k=m?'Fai '+NUM[+m[1]]+'!':t;
   var f=VOCEG[k];if(!f)return;
-  var a=new Audio('voci/'+f);guidaAud=a;a.play().catch(function(){})}
+  var a=new Audio('voci/'+f);guidaAud=a;
+  guidaFine=new Promise(function(res){a.onended=res;a.onerror=res;setTimeout(res,10000)});
+  a.play().catch(function(){})}
 // i fumetti spiegano cosa succede e perché, non danno solo ordini (Valerio 18/12/2026: «devi spiegare che cosa stai facendo»)
 function spSomma(d){var ps=[];for(var q=0;q<4;q++)if((d>>(3-q))&1)ps.push(PESI[q]);return ps}
 function spTesto(c,r,d){
@@ -409,7 +412,7 @@ function coriandoli(i){ // niente coriandoli (Valerio 17/12/2026): al loro posto
   var h='';
   for(var k=0;k<14;k++){var a=2*Math.PI*k/14;h+='<polygon points="'+(x+150*Math.cos(a))+','+(cy+150*Math.sin(a))+' '+(x+420*Math.cos(a-.045))+','+(cy+420*Math.sin(a-.045))+' '+(x+420*Math.cos(a+.045))+','+(cy+420*Math.sin(a+.045))+'" fill="#111"/>'}
   h+='<polygon points="'+stella(230,120,10,.2)+'" fill="#111" transform="translate(10 12)"/><polygon points="'+stella(230,120,10,.2)+'" fill="#E8222B" stroke="#111" stroke-width="8" stroke-linejoin="round"/><polygon points="'+stella(175,92,10,.2)+'" fill="#FFD500" stroke="#111" stroke-width="7" stroke-linejoin="round"/>';
-  el.innerHTML=h;el.style.transformBox='fill-box';el.style.transformOrigin='center';g.appendChild(el);
+  el.innerHTML='<g transform="translate('+x+' '+cy+') scale(.6) translate('+(-x)+' '+(-cy)+')">'+h+'</g>';el.style.transformBox='fill-box';el.style.transformOrigin='center';g.appendChild(el);
   el.animate([{transform:'scale(.1) rotate(-20deg)',opacity:0},{transform:'scale(1.12) rotate(3deg)',opacity:1,offset:.2},{transform:'scale(1) rotate(0deg)',opacity:1,offset:.7},{transform:'scale(1.15)',opacity:0}],{duration:1000,easing:'ease-out'}).onfinish=function(){el.remove()};
 }
 function scintilleLeva(k,v){particelle(560,YS[k],6,["#FFD500","#fff","#FF6FA8"],70,500,'stella')}
@@ -512,12 +515,13 @@ async function tutorial(){
   var tk=stato.tok;stato.mode='demo';stato.tutFatto=true;viaStato('spento','VIA!');
   stato.lock=[1,1,1,1];disegnaLeve();mostraAttesa(true);setBolla(SP_TUT[0]);
   disegnaLista([{txt:"Guarda come si fa",fatto:false}]);
-  await sleep(800);if(tk!==stato.tok)return;
+  // nel tutorial niente scritte esplosive e ogni frase finisce prima di passare alla successiva (Valerio 18/12/2026)
+  await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   var d=await cadi(false);if(tk!==stato.tok)return;
-  accendiCasa(d);await burst("TOC!","toc",900);if(tk!==stato.tok)return;
-  setBolla(SP_TUT[1]);await sleep(1600);if(tk!==stato.tok)return;
+  accendiCasa(d);await sleep(500);if(tk!==stato.tok)return;
+  setBolla(SP_TUT[1]);await guidaFine;if(tk!==stato.tok)return;await sleep(400);if(tk!==stato.tok)return;
   spegniCase();stato.lock=[0,0,0,0];stato.leve=cfg().start.slice();disegnaLeve();
-  setBolla(SP_TUT[2]);await sleep(300);
+  setBolla(SP_TUT[2]);await guidaFine;if(tk!==stato.tok)return;await sleep(300);
 }
 async function lancia(){
   var c=cfg(),tk=stato.tok;
@@ -557,7 +561,7 @@ async function esito(d,tk){
   await burst("OPLÀ!","no",800);if(tk!==stato.tok)return;await schiaccia(d);if(tk!==stato.tok)return;
   if(c.num)setBolla(testoErrore(d,r));else setBolla(spTesto(c,r,r.dest),r.dest);
   if(stato.errs===2||(stato.errs===1&&stato.liv>=4))aiutoLeva(r.dest);
-  else if(stato.errs>=3){await macchinaMetteLeve(r.dest,tk);if(tk!==stato.tok)return}
+  else if(stato.errs>=3){await guidaFine;if(tk!==stato.tok)return;await macchinaMetteLeve(r.dest,tk);if(tk!==stato.tok)return}
   spegniCase();$('trailG').innerHTML='';if(!c.num&&c.start&&stato.errs<3){for(var q=0;q<4;q++)if(!stato.lock[q])stato.leve[q]=c.start[q];disegnaLeve()}rimettiAttesa();
 }
 function testoErrore(d,r){
@@ -597,7 +601,7 @@ async function indovina(i){
   var giusta=(i===d);
   if(giusta)coriandoli(d);await burst(giusta?"CENTRO!":"OPLÀ!",giusta?"ok":"no",1000);if(tk!==stato.tok)return;if(!giusta){await schiaccia(d);if(tk!==stato.tok)return}
   setBolla(giusta?"Indovinato! È Casa "+CASE[d]+".":"È arrivata a Casa "+CASE[d]+"! Guarda le leve.");
-  await sleep(1500);if(tk!==stato.tok)return;
+  await guidaFine;if(tk!==stato.tok)return;await sleep(400);if(tk!==stato.tok)return;
   spegniCase();
   stato.parte++;
   if(stato.parte>=c.parts.length)fineLivello();else prepara(false);
