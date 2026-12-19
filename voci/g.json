@@ -202,7 +202,9 @@
  "Casa Trottola è la 13: 8 più 4 più 1 fa 13. Accendi le leve 8, 4 e 1.": "g200.mp3",
  "Casa Pentolone è la 14: 8 più 4 più 2 fa 14. Accendi le leve 8, 4 e 2.": "g201.mp3",
  "Casa Fischietto è la 15: 8 più 4 più 2 più 1 fa 15. Accendi le leve 8, 4, 2 e 1.": "g202.mp3",
- "Guarda: la leva 1 è spenta, il numero dentro dice 0. La pallina cade nella casa 0.": "g203.mp3",
- "Adesso la leva 1 è accesa, il numero dentro dice 1. La pallina cade nella casa 1.": "g204.mp3",
- "Ora tocca a te: la pallina deve andare alla casa 0. Spegni la leva, il numero dentro diventa 0.": "g205.mp3"
+ "Questa è una leva. Spenta mostra il numero 0. Accesa mostra il numero 1.": "g203.mp3",
+ "Con la leva spenta il numero è 0: la pallina cade nella casa 0.": "g204.mp3",
+ "Adesso accendo la leva: il numero diventa 1. La pallina cade nella casa 1.": "g205.mp3",
+ "Ricorda: leva spenta, la pallina va alla casa 0. Leva accesa, la pallina va alla casa 1.": "g206.mp3",
+ "Ora provi tu. Porta la pallina a Casa Budino, la casa 0. Spegni la leva e premi VIA.": "g207.mp3"
 }
