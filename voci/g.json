@@ -174,7 +174,7 @@
  "Fai nove!": "g172.mp3",
  "Fai sei!": "g173.mp3",
  "Somma! Dove cade?": "g174.mp3",
- "Casa Budino è la 0: nessuna leva accesa, perché zero è niente.": "g175.mp3",
+ "Casa Budino è la 0: tutte le leve spente, nessuna accesa.": "g175.mp3",
  "La casa blu è la 2. La leva 2 vale 2: accendi solo lei.": "g176.mp3",
  "La casa gialla è la 1. La leva 1 vale 1: accendi solo lei.": "g177.mp3",
  "Le leve accese valgono 4 più 1: sommale, fa 5. Tocca la casa 5.": "g178.mp3",
@@ -202,7 +202,7 @@
  "Casa Trottola è la 13: 8 più 4 più 1 fa 13. Accendi le leve 8, 4 e 1.": "g200.mp3",
  "Casa Pentolone è la 14: 8 più 4 più 2 fa 14. Accendi le leve 8, 4 e 2.": "g201.mp3",
  "Casa Fischietto è la 15: 8 più 4 più 2 più 1 fa 15. Accendi le leve 8, 4, 2 e 1.": "g202.mp3",
- "Guarda: la leva 1 è accesa, il numero dentro dice 1. La pallina cade nella casa 1.": "g203.mp3",
- "Ma adesso ci serve la casa 0.": "g204.mp3",
- "Per la casa 0 spegni la leva: il numero dentro diventa 0. Tocca a te!": "g205.mp3"
+ "Guarda: la leva 1 è spenta, il numero dentro dice 0. La pallina cade nella casa 0.": "g203.mp3",
+ "Adesso la leva 1 è accesa, il numero dentro dice 1. La pallina cade nella casa 1.": "g204.mp3",
+ "Ora tocca a te: la pallina deve andare alla casa 0. Spegni la leva, il numero dentro diventa 0.": "g205.mp3"
 }
