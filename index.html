@@ -516,7 +516,7 @@ async function tutorial(){
   // il tutorial mostra solo cose giuste: prima leva spenta -> casa 0, poi leva accesa -> casa 1 (Valerio 19/12/2026: niente errori simulati)
   var tk=stato.tok;stato.mode='demo';stato.tutFatto=true;viaStato('spento','VIA!');
   stato.lock=[1,1,1,1];stato.leve=[0,0,0,0];disegnaLeve();mostraAttesa(true);setBolla(SP_TUT[0]);
-  disegnaLista([{txt:"Guarda come si fa",fatto:false}]);
+  disegnaLista([{txt:"Pallina a Casa Budino",fatto:false}]);
   await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   var d=await cadi(false);if(tk!==stato.tok)return;
   accendiCasa(d);await sleep(600);if(tk!==stato.tok)return;
