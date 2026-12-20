@@ -17,6 +17,8 @@ svg{width:100%;height:100%;display:block}
 #via{cursor:pointer}
 #via.luce .alone{animation:luce 1.6s ease-in-out infinite}
 #via.forte .alone{animation:forte .8s ease-in-out infinite}
+#via.fermo{opacity:.38;filter:grayscale(.85)}
+#via.fermo .alone{animation:none;opacity:0}
 #via.spento{opacity:.4;cursor:default}
 #via.spento .alone{animation:none;opacity:0}
 @keyframes luce{0%,100%{opacity:.25}50%{opacity:.7}}
@@ -260,7 +262,7 @@ function disegnaLeve(){
   }
   disegnaFlap();
 }
-function setLeva(k,v){sfx('click',.45);stato.leve[k]=v?1:0;disegnaLeve();reazioneLeva(k);aggiornaManina()}
+function setLeva(k,v){sfx('click',.45);stato.leve[k]=v?1:0;disegnaLeve();reazioneLeva(k);aggiornaManina();if($('via').getAttribute('class')==='fermo'&&stato.mode==='libero')viaStato('luce','VIA!')}
 function reazioneLeva(k){ // la leva reagisce forte: anello colorato che si allarga + botto a stella
   var g=$('fxTop'),x=436,y=YS[k],e=document.createElementNS('http://www.w3.org/2000/svg','rect');
   e.setAttribute('x',x-110);e.setAttribute('y',y-40);e.setAttribute('width',220);e.setAttribute('height',80);e.setAttribute('rx',40);
@@ -368,16 +370,16 @@ function setBolla(t,casa){
 function misuraTesto(r,size){var e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('font-size',size);e.setAttribute('font-weight','900');e.textContent=r;svg.appendChild(e);var w=e.getComputedTextLength();e.remove();return w}
 function setBollaT(t,conCasa){
   dici(t);
-  var maxW=conCasa?206:290,righe,size=56,h;
+  var maxW=conCasa?360:440,righe,size=56,h;
   function spezza(sz){var parole=t.split(' '),R_=[],cur='';parole.forEach(function(p){var prova=(cur+' '+p).trim();if(cur&&misuraTesto(prova,sz)>maxW){R_.push(cur);cur=p}else cur=prova});if(cur)R_.push(cur);return R_}
   var tent=[56,46,40,36,32,28,24];
-  for(var i=0;i<tent.length;i++){size=tent[i];righe=spezza(size);var okw=righe.every(function(r){return misuraTesto(r,size)<=maxW});if(okw&&(righe.length===1||size<=40)&&righe.length*size*1.25+36<=180)break}
-  h=Math.max(conCasa?172:96,righe.length*size*1.25+36);
-  var _trc=true;var x0=1040,x1=1362,y0=120,y1=y0+h; // fumetto basso e senza codina: non copre mai i punti dell'albero (Valerio 20/12/2026: «sistema prima il fumetto che copre l'albero») // «Sali col dito»: la codina del fumetto copre l'ultimo punto da toccare, in questo passo non c'è (Valerio 20/12/2026)
+  for(var i=0;i<tent.length;i++){size=tent[i];righe=spezza(size);var okw=righe.every(function(r){return misuraTesto(r,size)<=maxW});if(okw&&(righe.length===1||size<=40)&&righe.length*size*1.25+36<=170)break}
+  h=Math.max(conCasa?160:96,righe.length*size*1.25+36);
+  var _trc=true;var x0=1404,x1=1884,y0=378,y1=y0+h; // il fumetto sta nello spazio libero a destra, sotto «Cose da fare»: non copre mai l'albero (Valerio 20/12/2026) // // fumetto basso e senza codina: non copre mai i punti dell'albero (Valerio 20/12/2026: «sistema prima il fumetto che copre l'albero») // «Sali col dito»: la codina del fumetto copre l'ultimo punto da toccare, in questo passo non c'è (Valerio 20/12/2026)
   $('bolla').firstChild.setAttribute('d','M'+(x0+22)+','+y0+' H'+(x1-22)+' a22,22 0 0 1 22,22 V'+(y1-22)+' a22,22 0 0 1 -22,22 H'+(_trc?(x0+22):'1200 l-40,40 l8,-40 H'+(x0+22))+' a22,22 0 0 1 -22,-22 V'+(y0+22)+' a22,22 0 0 1 22,-22 z');
-  var tag=$('bollaCasa'),cx=conCasa?1246:1201;
+  var tag=$('bollaCasa'),cx=conCasa?(x0+110+(x1-x0-110)/2):(x0+(x1-x0)/2);
   if(conCasa){var _c=cfg(),_r=_c.reqs&&_c.reqs[stato.ri],soloCol=!!(_r&&_r.col!==undefined&&_r.dest===stato.bollaCasa); // livello «pallina colorata»: il numero lo trova il bambino (Valerio 20/12/2026: «L'esercizio deve farlo il bambino»)
-  var z=ZC[stato.bollaCasa%8],cy=y0+(h-109)/2;tag.innerHTML='<g transform="translate(1062,'+cy+') scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+(soloCol?'':T(50,148,stato.bollaCasa,52,stato.bollaCasa%8===7?"#111":"#fff","middle",900,stato.bollaCasa%8===7?0:10))+'</g>'}else tag.innerHTML='';
+  var z=ZC[stato.bollaCasa%8],cy=y0+(h-109)/2;tag.innerHTML='<g transform="translate('+(x0+22)+','+cy+') scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+(soloCol?'':T(50,148,stato.bollaCasa,52,stato.bollaCasa%8===7?"#111":"#fff","middle",900,stato.bollaCasa%8===7?0:10))+'</g>'}else tag.innerHTML='';
   var lh=size*1.25,ty=y0+h/2-(righe.length-1)*lh/2+size*.34;
   $('bollaT').innerHTML='<g transform="rotate(3 '+cx+' '+(y0+h/2)+')"><text x="'+cx+'" y="'+ty+'" font-size="'+size+'" font-weight="900" fill="'+K+'" text-anchor="middle">'+righe.map(function(r,i){return '<tspan x="'+cx+'" dy="'+(i?lh:0)+'">'+r+'</tspan>'}).join('')+'</text></g>';
 }
@@ -397,6 +399,8 @@ function disegnaLista(items,extra){
 }
 function spegniCase(){for(var i=0;i<16;i++){$('alone'+i).setAttribute('opacity','0');$('casa'+i).classList.remove('casaAccesa')}}
 function accendiCasa(i){$('alone'+i).removeAttribute('opacity');$('casa'+i).classList.add('casaAccesa')}
+// VIA non brilla finché il bambino deve prima muovere le leve (Valerio 20/12/2026: la voce dice «muovi le leve», il segno dice «premi VIA»); brilla appena muove una leva
+function viaIniziale(){var c=cfg();if(c.kind!=='req'||c.tut&&stato.ri===0&&stato.liv===0)return;var r=c.reqs[stato.ri];if(r&&typeof dest==='function'&&dest(stato.leve)!==r.dest&&stato.mode==='libero')viaStato('fermo','VIA!')}
 function viaStato(cls,testo){var v=$('via');v.setAttribute('class',cls);if(testo)$('viaT').textContent=testo;stato.tImpr=0}
 function coloraPallina(col){var c=col===undefined?"#17B7B0":ZC[col];['palla','attesa'].forEach(function(id){$(id).querySelector('.pc').setAttribute('fill',c)})}
 function mostraAttesa(on){$('attesa').setAttribute('opacity',on?'1':'0')}
@@ -527,6 +531,7 @@ async function prepara(soloRiprendi){
     if(c.kind==='trace'){stato.mode='trace-b'}else stato.mode='libero';
     if(r.col!==undefined)coloraPallina(r.col);
     listaReq();var fr=primaFrase();if(stato.bollaTut){stato.bollaTut=false}else if(fr){setBolla(fr,c.num?undefined:r.dest);if(c.num)for(var kb=0;kb<4;kb++)if(!c.hid[kb])lampeggia(kb,true)}else if(TUTP[stato.liv]&&c.kind==='trace'&&TUTP[stato.liv].fin2)setBolla(TUTP[stato.liv].fin2,r.dest);else if(TUTP[stato.liv]&&stato.ri>0&&r.say)setBolla(r.say,c.num?undefined:r.dest);else setBolla(spTesto(c,r,r.dest),c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
+    viaStato('luce','VIA!');viaIniziale();
     if(c.num){var tkA=stato.tok,riA=stato.ri;setTimeout(function(){if(tkA===stato.tok&&riA===stato.ri&&stato.mode==='libero')aiutoLeva(r.dest)},10000)}
   }else if(c.kind==='guess'){
     if(TUTP[stato.liv]&&!stato.tutFatto&&!soloRiprendi&&stato.parte===0){stato.tutFatto=true;stato.tutFin=true}
@@ -647,7 +652,7 @@ async function macchinaMetteLeve(sol,tk){
   setBolla("Ecco le leve!");
   for(var k=0;k<4;k++){if(cfg().hid[k])continue;var v=(sol>>(3-k))&1;if(stato.leve[k]!==v){await sleep(550);if(tk!==stato.tok)return;setLeva(k,v)}}
 }
-function rimettiAttesa(){bersaglioDaReq();stato.mode=(cfg().kind==='trace')?'trace-b':'libero';mostraAttesa(true);viaStato('luce','VIA!');var c=cfg();if(c.kind==='fill')disegnaLista([{txt:c.txt,fatto:false}],stato.pieni.filter(Boolean).length+" di "+c.zone+" case piene")}
+function rimettiAttesa(){bersaglioDaReq();stato.mode=(cfg().kind==='trace')?'trace-b':'libero';mostraAttesa(true);viaStato('luce','VIA!');viaIniziale();var c=cfg();if(c.kind==='fill')disegnaLista([{txt:c.txt,fatto:false}],stato.pieni.filter(Boolean).length+" di "+c.zone+" case piene")}
 
 // ---------- livelli a indovinare (3 e 4) ----------
 async function lanciaGuess(){}
@@ -731,7 +736,7 @@ function prossimoLivello(){caricaLivello(Math.min(stato.liv,9))}
 // riluce del bottone: leggera subito, forte dopo 20 secondi senza clic (solo pagina visibile)
 setInterval(function(){
   if(document.hidden)return;var v=$('via'),c=v.getAttribute('class');
-  if(c==='spento'||c==='')return;stato.tImpr++;if(stato.tImpr>=20&&c!=='forte')v.setAttribute('class','forte')
+  if(c==='spento'||c===''||c==='fermo')return;stato.tImpr++;if(stato.tImpr>=20&&c!=='forte')v.setAttribute('class','forte')
 },1000);
 
 // avvio: livello salvato (si riparte da lì); ?livello=N serve solo per provare
