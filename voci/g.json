@@ -218,9 +218,10 @@
  "Le leve accese valgono 8 più 4 più 1: fa 13. La pallina cade nella casa 13.": "g-c2b12612d7.mp3",
  "Le leve accese valgono 8 più 4 più 2: fa 14. La pallina cade nella casa 14.": "g-32cf17cb87.mp3",
  "Le leve accese valgono 8 più 4 più 2 più 1: fa 15. La pallina cade nella casa 15.": "g-d694416d81.mp3",
+ "La leva è ancora accesa. Spegnila: la pallina va alla casa rossa, la zero.": "g-9a6b97b983.mp3",
  "Leva spenta. Numero zero.": "g-4050296d02.mp3",
- "La pallina va alla casa zero.": "g-e33174079d.mp3",
+ "Con la leva spenta, la pallina va alla casa zero.": "g-8f490dd473.mp3",
  "Leva accesa. Numero uno.": "g-55ae58724a.mp3",
- "La pallina va alla casa uno.": "g-a1522df415.mp3",
- "Tocca a te. Spegni la leva: la pallina va a Casa Budino, la casa zero.": "g-524f5da86e.mp3"
+ "Con la leva accesa, la pallina va alla casa uno.": "g-3a08c50432.mp3",
+ "Tocca a te. La leva è accesa. Spegnila: la pallina va alla casa rossa, la zero.": "g-22a8dbb0a8.mp3"
 }
