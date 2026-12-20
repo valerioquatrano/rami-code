@@ -370,16 +370,16 @@ function setBolla(t,casa){
 function misuraTesto(r,size){var e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('font-size',size);e.setAttribute('font-weight','900');e.textContent=r;svg.appendChild(e);var w=e.getComputedTextLength();e.remove();return w}
 function setBollaT(t,conCasa){
   dici(t);
-  var maxW=conCasa?360:440,righe,size=56,h;
+  var maxW=conCasa?206:290,righe,size=56,h;
   function spezza(sz){var parole=t.split(' '),R_=[],cur='';parole.forEach(function(p){var prova=(cur+' '+p).trim();if(cur&&misuraTesto(prova,sz)>maxW){R_.push(cur);cur=p}else cur=prova});if(cur)R_.push(cur);return R_}
   var tent=[56,46,40,36,32,28,24];
-  for(var i=0;i<tent.length;i++){size=tent[i];righe=spezza(size);var okw=righe.every(function(r){return misuraTesto(r,size)<=maxW});if(okw&&(righe.length===1||size<=40)&&righe.length*size*1.25+36<=170)break}
-  h=Math.max(conCasa?160:96,righe.length*size*1.25+36);
-  var _trc=true;var x0=1404,x1=1884,y0=378,y1=y0+h; // il fumetto sta nello spazio libero a destra, sotto «Cose da fare»: non copre mai l'albero (Valerio 20/12/2026) // // fumetto basso e senza codina: non copre mai i punti dell'albero (Valerio 20/12/2026: «sistema prima il fumetto che copre l'albero») // «Sali col dito»: la codina del fumetto copre l'ultimo punto da toccare, in questo passo non c'è (Valerio 20/12/2026)
+  for(var i=0;i<tent.length;i++){size=tent[i];righe=spezza(size);var okw=righe.every(function(r){return misuraTesto(r,size)<=maxW});if(okw&&(righe.length===1||size<=40)&&righe.length*size*1.25+36<=180)break}
+  h=Math.max(conCasa?172:96,righe.length*size*1.25+36);
+  var _trc=true;var x0=1040,x1=1362,y0=120,y1=y0+h; // fumetto in alto, senza codina: a destra copriva la freccia che indica VIA (Valerio 21/12/2026: «riporta come era prima»);  // fumetto basso e senza codina: non copre mai i punti dell'albero (Valerio 20/12/2026: «sistema prima il fumetto che copre l'albero») // «Sali col dito»: la codina del fumetto copre l'ultimo punto da toccare, in questo passo non c'è (Valerio 20/12/2026)
   $('bolla').firstChild.setAttribute('d','M'+(x0+22)+','+y0+' H'+(x1-22)+' a22,22 0 0 1 22,22 V'+(y1-22)+' a22,22 0 0 1 -22,22 H'+(_trc?(x0+22):'1200 l-40,40 l8,-40 H'+(x0+22))+' a22,22 0 0 1 -22,-22 V'+(y0+22)+' a22,22 0 0 1 22,-22 z');
-  var tag=$('bollaCasa'),cx=conCasa?(x0+110+(x1-x0-110)/2):(x0+(x1-x0)/2);
+  var tag=$('bollaCasa'),cx=conCasa?1246:1201;
   if(conCasa){var _c=cfg(),_r=_c.reqs&&_c.reqs[stato.ri],soloCol=!!(_r&&_r.col!==undefined&&_r.dest===stato.bollaCasa); // livello «pallina colorata»: il numero lo trova il bambino (Valerio 20/12/2026: «L'esercizio deve farlo il bambino»)
-  var z=ZC[stato.bollaCasa%8],cy=y0+(h-109)/2;tag.innerHTML='<g transform="translate('+(x0+22)+','+cy+') scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+(soloCol?'':T(50,148,stato.bollaCasa,52,stato.bollaCasa%8===7?"#111":"#fff","middle",900,stato.bollaCasa%8===7?0:10))+'</g>'}else tag.innerHTML='';
+  var z=ZC[stato.bollaCasa%8],cy=y0+(h-109)/2;tag.innerHTML='<g transform="translate(1062,'+cy+') scale(.62)">'+P([[2,70],[98,70],[50,10]],z,8)+R(8,70,84,106,z,8,8)+(soloCol?'':T(50,148,stato.bollaCasa,52,stato.bollaCasa%8===7?"#111":"#fff","middle",900,stato.bollaCasa%8===7?0:10))+'</g>'}else tag.innerHTML='';
   var lh=size*1.25,ty=y0+h/2-(righe.length-1)*lh/2+size*.34;
   $('bollaT').innerHTML='<g transform="rotate(3 '+cx+' '+(y0+h/2)+')"><text x="'+cx+'" y="'+ty+'" font-size="'+size+'" font-weight="900" fill="'+K+'" text-anchor="middle">'+righe.map(function(r,i){return '<tspan x="'+cx+'" dy="'+(i?lh:0)+'">'+r+'</tspan>'}).join('')+'</text></g>';
 }
