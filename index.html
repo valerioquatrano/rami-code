@@ -571,7 +571,7 @@ async function tutorial(){
   lampeggia(3,false);d=await cadi(false);if(!ok())return;accendiCasa(d);
   setBolla(SP_TUT[3]);await guidaFine;if(!ok())return;await sleep(900);if(!ok())return;
   pulisci();stato.lock=[0,0,0,0];stato.leve=cfg().start.slice();disegnaLeve();mostraAttesa(true);
-  stato.bollaTut=true;lampeggia(3,true);manina(3);setBolla(SP_TUT[4]);await guidaFine;if(!ok())return;await sleep(2500);
+  stato.bollaTut=true;stato.mode='libero';viaStato('fermo','VIA!');lampeggia(3,true);manina(3);setBolla(SP_TUT[4]);await guidaFine;if(!ok())return;await sleep(2500);
 }
 function primaFrase(){var T=TUTP[stato.liv];if(T&&stato.tutFin){stato.tutFin=false;return T.fin}return null}
 async function lancia(){
