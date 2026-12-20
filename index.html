@@ -49,7 +49,7 @@ svg{width:100%;height:100%;display:block}
 <div id="gioco"><svg id="s" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI Black,Segoe UI,Arial,sans-serif"></svg></div>
 <script>
 "use strict";
-// ---------- Rami Code · parte 1 (motore) + parte 2 (10 livelli) · EIN-3626 / EIN-3588 ----------
+// ---------- Rami Code · parte 1 (motore) + parte 2 (9 livelli) · EIN-3626 / EIN-3588 ----------
 // Nessun suono e nessuna voce: niente audio finché Valerio non approva (regola 12/12/2026). Le frasi di Mastro Imbuto sono scritte nel fumetto.
 var K="#111111";
 var CASE=["Budino","Calzino","Bollicina","Pigiama","Frittella","Ombrello","Pomodoro","Pisello","Cuscino","Ciambella","Gelatina","Pantofola","Spaghetto","Trottola","Pentolone","Fischietto"];
@@ -63,7 +63,7 @@ var LEVELS=[[960]];
 function houseX(i){return 154+100.75*i+50}
 
 
-// ---------- i 10 livelli (scheda EIN-3588) ----------
+// ---------- i 9 livelli (scheda EIN-3588) ----------
 // hid = leve nascoste (ferme a 0); start = leve di partenza; reqs = richieste in ordine; s = scenario
 var LIV=[
  {s:0,zone:2,hid:[1,1,1,0],start:[0,0,0,1],kind:'req',tut:true,
@@ -89,8 +89,7 @@ var LIV=[
   reqs:[{txt:"Casa zero",dest:0,say:"Muovi le leve: la pallina in casa zero, uno, due, tre."},{txt:"Casa uno",dest:1,say:"Adesso muovi le leve: la pallina va in casa uno."},{txt:"Casa due",dest:2,say:"Adesso muovi le leve: la pallina va in casa due."},{txt:"Casa tre",dest:3,say:"Adesso muovi le leve: la pallina va in casa tre."}]},
  {s:3,zone:16,hid:[0,0,0,0],start:[0,0,0,0],kind:'req',num:true,
   reqs:[{txt:"Tredici caramelle",dest:13,say:"Fai tredici!"},{txt:"Nove caramelle",dest:9,say:"Adesso nove!"},{txt:"Sei caramelle",dest:6,say:"Adesso sei!"}]},
- {s:4,zone:8,hid:[1,0,0,0],start:[0,0,0,0],kind:'fill',say:"Una pallina in ogni casa accesa!",txt:"Riempi le case"},
- {s:4,zone:16,hid:[0,0,0,0],start:[0,0,0,0],kind:'fill',say:"Gran finale: riempi tutte le sedici case!",txt:"Riempi le case",ultimo:true}
+ {s:4,zone:8,hid:[1,0,0,0],start:[0,0,0,0],kind:'fill',say:"Una pallina in ogni casa accesa!",txt:"Riempi le case",ultimo:true}
 ];
 var SCEN=[
  {nome:"REPARTO CARAMELLE!",bg:"#FFF6D6",dot:"#F2A900",floor:"#1E74D6",floor2:"#175FB0"},
@@ -207,7 +206,7 @@ function stopBtn(){
 }
 function quadretti(){
   var s='';
-  for(var i=0;i<10;i++){
+  for(var i=0;i<9;i++){
     var f=i<stato.liv?"#2BB24C":(i===stato.liv?"#FFD500":"#fff"),w=i===stato.liv?10:6;
     s+=R(40+i*64,12,54,54,f,10,w)+T(67+i*64,54,i+1,32,i<stato.liv?"#fff":K,"middle",900,i<stato.liv?6:0);
   }
@@ -353,8 +352,7 @@ var TUTP={
  5:{fin:"Tocca le leve per la casa arancione."},
  6:{fin:"Tocca VIA per la casa zero."},
  7:{fin:"Tocca le leve per il numero tredici."},
- 8:{fin:"Tocca VIA per la casa zero."},
- 9:{fin:"Tocca VIA per la casa zero."}
+ 8:{fin:"Tocca VIA per la casa zero."}
 };
 window.__spTutti=function(){var o=[];for(var k in TUTP){o.push(TUTP[k].fin);if(TUTP[k].fin2)o.push(TUTP[k].fin2)}LIV.forEach(function(c){if(c.reqs)c.reqs.forEach(function(r){if(r.say)o.push(r.say)});
   if(c.kind==='req')c.reqs.forEach(function(r){o.push(spTesto(c,r,r.dest))});
@@ -511,7 +509,7 @@ function setupLivello(){
   for(var i=0;i<16;i++){var on=i<c.zone;$('casa'+i).style.opacity=on?1:.18;$('tubo'+i).style.opacity=on?1:.15;$('casa'+i).style.pointerEvents=on?'':'none'}
   stato.pieni=[];for(var i=0;i<16;i++){$('pieno'+i).setAttribute('opacity','0')}
   spegniCase();$('trailG').innerHTML='';$('tracciaG').innerHTML='';mostraBersaglio(null);
-  quadretti();
+  quadretti();pulisciSegni();
   stato.ri=0;stato.errs=0;stato.parte=0;stato.fine=false;stato.tutFatto=false;
 }
 function applicaStart(){var c=cfg();stato.leve=(c.start||[0,0,0,0]).slice();stato.lock=[0,0,0,0];disegnaLeve()}
@@ -595,7 +593,7 @@ async function esito(d,tk){
       if(stato.errs>=2)aiutoFill();
       spegniCase();rimettiAttesa();return;
     }
-    stato.pieni[d]=true;stato.errs=0;$('pieno'+d).setAttribute('opacity','1');
+    stato.pieni[d]=true;stato.errs=0;pulisciSegni();$('pieno'+d).setAttribute('opacity','1');
     var n=stato.pieni.filter(Boolean).length;
     coriandoli(d);await burst("CENTRO!","ok",900);if(tk!==stato.tok)return;await dettoBravo(tk);if(tk!==stato.tok)return;
     disegnaLista([{txt:c.txt,fatto:n>=c.zone}],n+" di "+c.zone+" case piene");
@@ -722,7 +720,7 @@ function schermataFinale(){
 // il badge arriva solo qui, a gioco finito: ej.js del menu vede la chiave «rami-finita», chiama PREMIAZIONE e poi parte il video di Einstein
 function premioFinale(){try{localStorage.setItem('rami-finita','1')}catch(e){}}
 function ripristinaFinale(){ // chi riapre a gioco già finito rivede il finale (il badge non si ridà)
-  stato.tok++;stato.liv=10;stato.pieni=[];for(var i=0;i<16;i++){stato.pieni[i]=true;$('pieno'+i).setAttribute('opacity','1')}
+  stato.tok++;stato.liv=9;stato.pieni=[];for(var i=0;i<16;i++){stato.pieni[i]=true;$('pieno'+i).setAttribute('opacity','1')}
   quadretti();stato.mode='finito';mostraAttesa(false);viaStato('spento','VIA!');setBolla("Gioco finito! Evviva!");schermataFinale();
 }
 window.PREMIAZIONE=function(b,base){
@@ -742,10 +740,10 @@ setInterval(function(){
 // avvio: livello salvato (si riparte da lì); ?livello=N serve solo per provare
 (function(){
   var n=0;try{n=parseInt(localStorage.getItem('rami-liv')||'0',10)||0}catch(e){}
-  var m=location.search.match(/livello=(\d+)/);if(m)n=Math.max(0,Math.min(9,parseInt(m[1],10)-1));var vistaIntro=false;try{vistaIntro=!!localStorage.getItem('rami-intro')}catch(e){}
-  stato.liv=Math.max(0,Math.min(9,n));
+  var m=location.search.match(/livello=(\d+)/);if(m)n=Math.max(0,Math.min(8,parseInt(m[1],10)-1));var vistaIntro=false;try{vistaIntro=!!localStorage.getItem('rami-intro')}catch(e){}
+  stato.liv=Math.max(0,Math.min(8,n));
   if(n===0&&!m&&!vistaIntro){setTimeout(introduzione,60)}else caricaLivello(stato.liv);
-  if(n>=10&&!m)ripristinaFinale();
+  if(n>=9&&!m){try{localStorage.setItem('rami-finita','1')}catch(e){}ripristinaFinale()} // chi era già oltre il livello 9 ha finito il gioco: il badge arriva comunque
 })();
 
 // ---------- distrazioni (di serie nei giochi nuovi, Valerio 13/12/2026; sì per Rami Code il 17/12/2026) ----------
