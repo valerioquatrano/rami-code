@@ -347,7 +347,7 @@ async function dimostraPrima(p,tk){ // la prima casa la tocca il gioco, una volt
   stato.mode='demo';await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   setBolla(SP_DIMO1);await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   frecciaCasa(d);disegnaSomma(d);setBolla(spDimo2(p));var mano=manoTocca(d);await guidaFine;if(tk!==stato.tok){mano.via();return}
-  await mano.tocca();mano.via();if(tk!==stato.tok)return;stato.demoOra=true;await indovina(d);stato.demoOra=false}
+  await mano.tocca();mano.via();if(tk!==stato.tok)return;await sleep(900);if(tk!==stato.tok)return;stato.demoOra=true;await indovina(d);stato.demoOra=false}
 function manoTocca(d){ // una mano con il dito che arriva sulla casa e la tocca due volte (Valerio 21/12/2026: «quando dici tocco la casa 5, voglio vedere una mano, un dito che tocca la casa 5»)
   var o=$('manoT');if(o)o.remove();var x=houseX(d),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','manoT');g.setAttribute('pointer-events','none');
   var C='fill="#FFD9B0" stroke="#111" stroke-width="8" stroke-linejoin="round"';
