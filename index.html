@@ -760,16 +760,6 @@ async function fineLivello(){
 function schermataFinale(){
   disegnaLista([{txt:"Tutte le case piene",fatto:true}],"GIOCO FINITO!");
   spegniCase();
-  invitoLuci();
-}
-// alla fine del gioco: invito al secondo gioco sui numeri binari, «Il codice delle luci»: detto, scritto e con un pulsante che lo apre (Valerio 21/12/2026: «fallo accedere direttamente al codice delle luci… metti un bottone»)
-function invitoLuci(){
-  var g=$('segni')||gSegni();if($('invitoLuci'))return;
-  g.insertAdjacentHTML('beforeend','<g id="invitoLuci" style="cursor:pointer"><rect x="1400" y="372" width="450" height="130" rx="40" fill="#FFD500" stroke="#FFD500" stroke-width="22" opacity=".9"/><rect x="1416" y="388" width="418" height="98" rx="32" fill="#1E74D6" stroke="#111" stroke-width="8"/>'+
-    '<g stroke="#FFD500" stroke-width="7" stroke-linecap="round"><path d="M1478 395V402M1446 412L1451 417M1510 412L1505 417M1436 437H1443M1513 437H1520"/></g><circle cx="1478" cy="437" r="24" fill="#FFD500" stroke="#111" stroke-width="7"/><rect x="1466" y="458" width="24" height="14" rx="4" fill="#fff" stroke="#111" stroke-width="5"/>'+
-    T(1650,426,"IL CODICE",38,"#fff","middle",900,8)+T(1650,468,"DELLE LUCI",38,"#fff","middle",900,8)+'</g>');
-  $('invitoLuci').addEventListener('pointerdown',function(e){e.stopPropagation();fermaIntroVoce();location.href='../il-codice-delle-luci/'});
-  setTimeout(function(){if(stato.mode!=='finito'||document.hidden)return;setBolla("Ti piacciono i numeri binari? Gioca al codice delle luci!");if(suonoOn){try{introAud=new Audio('voci/e-invito.mp3');introAud.play().catch(function(){})}catch(e){}}},1500);
 }
 // il badge arriva solo qui, a gioco finito: ej.js del menu vede la chiave «rami-finita», chiama PREMIAZIONE e poi parte il video di Einstein
 function premioFinale(){try{localStorage.setItem('rami-finita','1')}catch(e){}}
@@ -781,7 +771,7 @@ window.PREMIAZIONE=function(b,base){
   var v=document.createElement('div');v.id='premio';
   v.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(17,17,17,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;font:900 4.4vh "Segoe UI Black","Segoe UI",sans-serif;color:#fff;text-align:center';
   v.innerHTML='<div style="font-size:5.5vh;paint-order:stroke;-webkit-text-stroke:.9vh #111">HAI VINTO IL BADGE!</div><div style="color:#FFD500;font-size:5vh;-webkit-text-stroke:.7vh #111;paint-order:stroke">'+b[1]+'</div><div style="width:min(620px,86vw);border:1vh solid #FFD500;border-radius:3vh;overflow:hidden;box-shadow:1.4vh 1.4vh 0 #E8222B;transform:rotate(-3deg)">'+b[2].replace('<svg ','<svg style="display:block;width:100%;height:auto" ')+'</div>';
-  v.onclick=function(){v.remove()};document.body.appendChild(v);return true;
+  v.onclick=function(){v.remove();if(window.EJ&&window.EJ.consegnaOra)window.EJ.consegnaOra()};document.body.appendChild(v);return true;
 };
 function prossimoLivello(){caricaLivello(Math.min(stato.liv,9))}
 
