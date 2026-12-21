@@ -346,8 +346,20 @@ async function dimostraPrima(p,tk){ // la prima casa la tocca il gioco, una volt
   var d=0;for(var k=0;k<4;k++)if(p.preset[k])d+=PESI[k];
   stato.mode='demo';await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   setBolla(SP_DIMO1);await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
-  frecciaCasa(d);disegnaSomma(d);setBolla(spDimo2(p));await guidaFine;if(tk!==stato.tok)return;await sleep(900);if(tk!==stato.tok)return;
-  stato.demoOra=true;await indovina(d);stato.demoOra=false}
+  frecciaCasa(d);disegnaSomma(d);setBolla(spDimo2(p));var mano=manoTocca(d);await guidaFine;if(tk!==stato.tok){mano.via();return}
+  await mano.tocca();mano.via();if(tk!==stato.tok)return;stato.demoOra=true;await indovina(d);stato.demoOra=false}
+function manoTocca(d){ // una mano con il dito che arriva sulla casa e la tocca due volte (Valerio 21/12/2026: «quando dici tocco la casa 5, voglio vedere una mano, un dito che tocca la casa 5»)
+  var o=$('manoT');if(o)o.remove();var x=houseX(d),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','manoT');g.setAttribute('pointer-events','none');
+  var C='fill="#FFD9B0" stroke="#111" stroke-width="8" stroke-linejoin="round"';
+  g.innerHTML='<g id="manoI" style="transform:translate('+(x+260)+'px,1180px);transition:transform .9s ease-in-out">'
+   +'<rect x="-50" y="96" width="100" height="120" rx="34" '+C+'/>'
+   +'<ellipse cx="-58" cy="150" rx="20" ry="34" transform="rotate(28 -58 150)" '+C+'/>'
+   +'<rect x="-46" y="82" width="26" height="46" rx="13" '+C+'/><rect x="20" y="82" width="26" height="46" rx="13" '+C+'/>'
+   +'<rect x="-17" y="0" width="34" height="132" rx="17" '+C+'/></g>';
+  $('via').parentNode.appendChild(g);var i=$('manoI');
+  void i.getBoundingClientRect();i.style.transform='translate('+x+'px,905px)';
+  return {tocca:async function(){for(var n=0;n<2;n++){await sleep(700);i.style.transition='transform .22s ease-in';i.style.transform='translate('+x+'px,872px)';sfx('click',.5);await sleep(240);i.style.transition='transform .25s ease-out';i.style.transform='translate('+x+'px,905px)'}await sleep(500)},
+          via:function(){var m=$('manoT');if(m)m.remove()}}}
 function spSomma(d){var ps=[];for(var q=0;q<4;q++)if((d>>(3-q))&1)ps.push(PESI[q]);return ps}
 function spElenco(ps){return ps.length<2?ps[0]:ps.slice(0,-1).join(', ')+' e '+ps[ps.length-1]}
 function spTesto(c,r,d){
