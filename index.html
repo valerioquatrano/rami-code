@@ -572,7 +572,7 @@ async function prepara(soloRiprendi){
     if(c.kind==='trace'){stato.mode='trace-b'}else stato.mode='libero';
     if(r.col!==undefined)coloraPallina(r.col);
     listaReq();var fr=primaFrase();if(dopoTut){}else if(fr){setBolla(fr,c.num?undefined:r.dest);if(c.num)for(var kb=0;kb<4;kb++)if(!c.hid[kb])lampeggia(kb,true)}else if(TUTP[stato.liv]&&c.kind==='trace'&&TUTP[stato.liv].fin2)setBolla(TUTP[stato.liv].fin2,r.dest);else if(TUTP[stato.liv]&&stato.ri>0&&r.say)setBolla(r.say,c.num?undefined:r.dest);else setBolla(spTesto(c,r,r.dest),c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
-    viaStato('luce','VIA!');viaIniziale();if(c.kind==='req')frecceCase(c); // Valerio 21/12/2026: una freccia lampeggiante su ogni casa, perché il bambino non sa quali sono le case
+    viaStato('luce','VIA!');viaIniziale();// dove si dice di andare a una casa si indica solo quella casa (Valerio 21/12/2026: «Se mi dici di andare alla casa 0, devo andare solo sulla casa 0»)
     if(c.num){var tkA=stato.tok,riA=stato.ri;setTimeout(function(){if(tkA===stato.tok&&riA===stato.ri&&stato.mode==='libero')aiutoLeva(r.dest)},10000)}
   }else if(c.kind==='guess'){
     if(TUTP[stato.liv]&&!stato.tutFatto&&!soloRiprendi&&stato.parte===0){stato.tutFatto=true;stato.tutFin=true}
@@ -870,7 +870,7 @@ async function introduzione(){
   for(var n=0;n<4&&vivo();n++){var h='';for(var i=0;i<6;i++)h+=sw(300+i*270,540,200,(i*7+n*5)%3===0||(i+n)%2===0);mostra(h);await sleep(900)}
   await p;if(!vivo())return;
   p=suonaIntro('a2',tk);
-  mostra(lampada(960,250,false)+sw(960,620,520,false)+T(960,950,"zero",110,"#6E7C6D","middle",900,0));await sleep(2600);if(!vivo())return;
+  mostra(lampada(960,250,false)+sw(960,620,520,false)+T(960,950,"zero",110,"#6E7C6D","middle",900,0));await sleep(3900);if(!vivo())return;
   sfx('lampada',.5);mostra(lampada(960,250,true)+sw(960,620,520,true)+T(960,950,"uno",110,"#2BB24C","middle",900,0));await p;if(!vivo())return;
   p=suonaIntro('a3',tk);
   mostra(schedaIntro(110,200,IC_NUM(110,200),"1 1 1")+schedaIntro(750,200,IC_FOTO(750,200),"0 1 1 0 1 0 0")+schedaIntro(1390,200,IC_MUS(1390,200),"1 0 1 1 0 1"));
