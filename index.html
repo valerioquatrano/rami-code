@@ -896,10 +896,12 @@ async function introduzione(){
     T0=PRAT[n];var sbagli=0,ok=false;on=[0,0,0,0];
     var arr=n===0?T0.on.map(function(v,k){return v?k:-1}).filter(function(k){return k>=0}):null;
     frec=null;    draw(null);
-    await suonaIntro('pa'+n,tk);if(!vivo())return;
-    if(n===0){draw(arr);await suonaIntro('ph'+n,tk);if(!vivo())return}
+    var viaGia=false;
+    async function voceOVia(ph){intro.pratica=true;var pv=new Promise(function(r){intro.vai=function(){viaGia=true;r('via')}});var w=await Promise.race([ph.then(function(){return 'voce'}),pv]);if(w==='via')fermaIntroVoce()} // chi sa già la risposta preme VIA senza aspettare la voce (Valerio 21/12/2026)
+    await voceOVia(suonaIntro('pa'+n,tk));if(!vivo())return;
+    if(n===0){draw(arr);await voceOVia(suonaIntro('ph'+n,tk));if(!vivo())return}
     while(vivo()&&!ok&&sbagli<3){
-      await new Promise(function(r){intro.vai=r});if(!vivo())return;
+      if(viaGia)viaGia=false;else{await new Promise(function(r){intro.vai=r})}if(!vivo())return;
       var tot=sommaDi(on)[1];
       if(tot===T0.t){ok=true;intro.pratica=false;await cade(T0.t);await suonaIntro('po'+n,tk);intro.pratica=true}
       else{
@@ -908,7 +910,7 @@ async function introduzione(){
         on=[0,0,0,0];var giuste=T0.on.map(function(v,k){return v?k:-1}).filter(function(k){return k>=0});
         draw(giuste);var ph=suonaIntro('ph'+n,tk);await sleep(500);
         for(var j=0;j<giuste.length&&vivo();j++){await sleep(900);on[giuste[j]]=1;sfx('click',.45);draw(giuste)}
-        await ph;if(!vivo())return;on=[0,0,0,0];draw(giuste);intro.pratica=true;
+        await voceOVia(ph);if(!vivo())return;draw(giuste); // le leve accese restano accese: il bambino preme solo VIA (Valerio 21/12/2026)
       }
     }
     if(!ok&&vivo()){ // dopo tre errori la macchina lo fa e va avanti
