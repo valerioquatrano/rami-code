@@ -326,7 +326,8 @@ function disegnaSomma(d){ // fili colorati dalle leve accese alla casa + «4 + 1
   ps.forEach(function(k){var y=YS[k];h+='<path d="M560 '+y+' C760 '+y+' '+x+' 640 '+x+' 800" fill="none" stroke="'+COLSOMMA[k]+'" stroke-width="11" stroke-linecap="round"/>'});
   var tx=Math.max(330,Math.min(1450,x)),ts=ps.map(function(k,n){return (n?'<tspan fill="#111"> + </tspan>':'')+'<tspan fill="'+COLSOMMA[k]+'">'+PESI[k]+'</tspan>'}).join('');
   if(!ps.length)ts='<tspan fill="#111">0</tspan>';
-  h+='<g><rect x="'+(tx-150)+'" y="592" width="300" height="84" rx="22" fill="#fff" stroke="#111" stroke-width="7"/><text x="'+tx+'" y="650" font-size="52" font-weight="900" text-anchor="middle" stroke="#fff" stroke-width="0">'+ts+'<tspan fill="#111"> = '+d+'</tspan></text></g>';
+  var fsS=ps.length<=2?52:ps.length===3?44:36,wS=ps.length<=2?300:ps.length===3?390:450; // il riquadro si allarga con i numeri: «L'8 è completamente fuori» (Valerio 21/12/2026)
+  h+='<g><rect x="'+(tx-wS/2)+'" y="592" width="'+wS+'" height="84" rx="22" fill="#fff" stroke="#111" stroke-width="7"/><text x="'+tx+'" y="'+(592+Math.round(42+fsS*.36))+'" font-size="'+fsS+'" font-weight="900" text-anchor="middle" stroke="#fff" stroke-width="0">'+ts+'<tspan fill="#111"> = '+d+'</tspan></text></g>';
   g.insertAdjacentHTML('beforeend',h)}
 function frecciaCasa(d){pulisciSegni();var o=$('frCasa');if(o)o.remove();if(d===null||d===undefined)return;var x=houseX(d),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','frCasa');g.innerHTML='<g class="man-a"><polygon points="'+(x-18)+',690 '+(x+18)+',690 '+(x+18)+',740 '+(x+40)+',740 '+x+',800 '+(x-40)+',740 '+(x-18)+',740" fill="#FFD500" stroke="#111" stroke-width="8" stroke-linejoin="round"/></g>';$('via').parentNode.appendChild(g)}
 function mostraSommaGuess(p){ // «4 + 1 = ?» accanto alle leve, nei colori delle leve accese: si capisce che si sommano i loro numeri (Valerio 21/12/2026)
@@ -348,17 +349,21 @@ async function dimostraPrima(p,tk){ // la prima casa la tocca il gioco, una volt
   setBolla(SP_DIMO1);await guidaFine;if(tk!==stato.tok)return;await sleep(300);if(tk!==stato.tok)return;
   frecciaCasa(d);disegnaSomma(d);setBolla(spDimo2(p));var mano=manoTocca(d);await guidaFine;if(tk!==stato.tok){mano.via();return}
   await mano.tocca();mano.via();if(tk!==stato.tok)return;await sleep(900);if(tk!==stato.tok)return;stato.demoOra=true;await indovina(d);stato.demoOra=false}
-function manoTocca(d){ // una mano con il dito che arriva sulla casa e la tocca due volte (Valerio 21/12/2026: «quando dici tocco la casa 5, voglio vedere una mano, un dito che tocca la casa 5»)
+function manoTocca(d){ // una mano col guanto bianco e il dito che arriva sulla casa e la tocca due volte (Valerio 21/12/2026: «quando dici tocco la casa 5, voglio vedere una mano, un dito che tocca la casa 5» · «fai un dito un po' più decente»)
   var o=$('manoT');if(o)o.remove();var x=houseX(d),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','manoT');g.setAttribute('pointer-events','none');
-  var C='fill="#FFD9B0" stroke="#111" stroke-width="8" stroke-linejoin="round"';
-  g.innerHTML='<g id="manoI" style="transform:translate('+(x+260)+'px,1180px);transition:transform .9s ease-in-out">'
-   +'<rect x="-50" y="96" width="100" height="120" rx="34" '+C+'/>'
-   +'<ellipse cx="-58" cy="150" rx="20" ry="34" transform="rotate(28 -58 150)" '+C+'/>'
-   +'<rect x="-46" y="82" width="26" height="46" rx="13" '+C+'/><rect x="20" y="82" width="26" height="46" rx="13" '+C+'/>'
-   +'<rect x="-17" y="0" width="34" height="132" rx="17" '+C+'/></g>';
+  var K='stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"',B='fill="#FFFFFF" '+K;
+  var T=function(px,py){return 'translate('+px+'px,'+py+'px) rotate(-10deg)'};
+  g.innerHTML='<g id="manoI" style="transform:'+T(x+260,1200)+';transition:transform .9s ease-in-out">'
+   +'<rect x="-44" y="196" width="88" height="46" rx="12" fill="#E23B3B" '+K+'/>'  // polsino
+   +'<rect x="-17" y="0" width="34" height="130" rx="17" '+B+'/>'                       // dito indice
+   +'<rect x="-52" y="104" width="104" height="104" rx="36" '+B+'/>'                    // pugno
+   +'<rect x="-13" y="98" width="26" height="18" fill="#FFFFFF"/>'                       // nasconde la giunzione
+   +'<path d="M8 134 H46 M8 158 H46 M8 182 H40" fill="none" '+K+'/>'                  // le altre dita piegate
+   +'<ellipse cx="-38" cy="150" rx="17" ry="32" transform="rotate(22 -38 150)" '+B+'/>' // pollice
+   +'</g>';
   $('via').parentNode.appendChild(g);var i=$('manoI');
-  void i.getBoundingClientRect();i.style.transform='translate('+x+'px,905px)';
-  return {tocca:async function(){for(var n=0;n<2;n++){await sleep(700);i.style.transition='transform .22s ease-in';i.style.transform='translate('+x+'px,872px)';sfx('click',.5);await sleep(240);i.style.transition='transform .25s ease-out';i.style.transform='translate('+x+'px,905px)'}await sleep(500)},
+  void i.getBoundingClientRect();i.style.transform=T(x,905);
+  return {tocca:async function(){for(var n=0;n<2;n++){await sleep(700);i.style.transition='transform .22s ease-in';i.style.transform=T(x,872);sfx('click',.5);await sleep(240);i.style.transition='transform .25s ease-out';i.style.transform=T(x,905)}await sleep(500)},
           via:function(){var m=$('manoT');if(m)m.remove()}}}
 function spSomma(d){var ps=[];for(var q=0;q<4;q++)if((d>>(3-q))&1)ps.push(PESI[q]);return ps}
 function spElenco(ps){return ps.length<2?ps[0]:ps.slice(0,-1).join(', ')+' e '+ps[ps.length-1]}
