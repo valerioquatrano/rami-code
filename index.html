@@ -546,12 +546,13 @@ async function prepara(soloRiprendi){
   coloraPallina(undefined);
   if(c.kind==='req'||(c.kind==='trace'&&stato.parte===1)){
     var r=c.reqs[stato.ri];
-    if(c.tut&&stato.ri===0&&!stato.tutFatto&&!soloRiprendi){await tutorial();if(tk!==stato.tok)return}
+    var dopoTut=false;stato.bollaTut=false;
+    if(c.tut&&stato.ri===0&&!stato.tutFatto&&!soloRiprendi){await tutorial();if(tk!==stato.tok)return;dopoTut=true;stato.bollaTut=false}
     else if(TUTP[stato.liv]&&!stato.tutFatto&&!soloRiprendi&&stato.parte===0&&stato.ri===0){stato.tutFatto=true;stato.tutFin=true}
     if(c.kind==='trace'){stato.mode='trace-b'}else stato.mode='libero';
     if(r.col!==undefined)coloraPallina(r.col);
-    listaReq();var fr=primaFrase();if(stato.bollaTut){stato.bollaTut=false}else if(fr){setBolla(fr,c.num?undefined:r.dest);if(c.num)for(var kb=0;kb<4;kb++)if(!c.hid[kb])lampeggia(kb,true)}else if(TUTP[stato.liv]&&c.kind==='trace'&&TUTP[stato.liv].fin2)setBolla(TUTP[stato.liv].fin2,r.dest);else if(TUTP[stato.liv]&&stato.ri>0&&r.say)setBolla(r.say,c.num?undefined:r.dest);else setBolla(spTesto(c,r,r.dest),c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
-    viaStato('luce','VIA!');viaIniziale();
+    listaReq();var fr=primaFrase();if(dopoTut){}else if(fr){setBolla(fr,c.num?undefined:r.dest);if(c.num)for(var kb=0;kb<4;kb++)if(!c.hid[kb])lampeggia(kb,true)}else if(TUTP[stato.liv]&&c.kind==='trace'&&TUTP[stato.liv].fin2)setBolla(TUTP[stato.liv].fin2,r.dest);else if(TUTP[stato.liv]&&stato.ri>0&&r.say)setBolla(r.say,c.num?undefined:r.dest);else setBolla(spTesto(c,r,r.dest),c.num?undefined:r.dest);mostraAttesa(true);viaStato('luce','VIA!');bersaglioDaReq();
+    viaStato('luce','VIA!');viaIniziale();if(c.kind==='req')frecceCase(c); // Valerio 21/12/2026: una freccia lampeggiante su ogni casa, perché il bambino non sa quali sono le case
     if(c.num){var tkA=stato.tok,riA=stato.ri;setTimeout(function(){if(tkA===stato.tok&&riA===stato.ri&&stato.mode==='libero')aiutoLeva(r.dest)},10000)}
   }else if(c.kind==='guess'){
     if(TUTP[stato.liv]&&!stato.tutFatto&&!soloRiprendi&&stato.parte===0){stato.tutFatto=true;stato.tutFin=true}
@@ -608,7 +609,7 @@ async function lancia(){
   await esito(d,tk);
 }
 async function esito(d,tk){
-  var c=cfg();setTimeout(function(){if(tk===stato.tok)$('trailG').innerHTML=''},1200);
+  var c=cfg();var _fc=$('frCase');if(_fc)_fc.remove();setTimeout(function(){if(tk===stato.tok)$('trailG').innerHTML=''},1200);
   if(c.kind==='fill'){
     if(stato.pieni[d]){ // casa piena: la pallina rimbalza fuori
       stato.errs++;await dettoSbagliato(tk,d);if(tk!==stato.tok)return;
